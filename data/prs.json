@@ -1,5 +1,25 @@
 [
   {
+    "repo": "webm/libvpx",
+    "number": 8713381,
+    "title": "vpxdec: reallocate the scaled image on a format change",
+    "url": "https://chromium-review.googlesource.com/c/webm/libvpx/+/8713381",
+    "state": "merged",
+    "createdAt": "2026-11-03",
+    "mergedAt": "2026-11-30",
+    "author": "5270509"
+  },
+  {
+    "repo": "webm/libvpx",
+    "number": 8703775,
+    "title": "y4minput: fail y4m_input_open() on an invalid header",
+    "url": "https://chromium-review.googlesource.com/c/webm/libvpx/+/8703775",
+    "state": "merged",
+    "createdAt": "2026-11-02",
+    "mergedAt": "2026-11-30",
+    "author": "5270509"
+  },
+  {
     "repo": "libtiff/libtiff",
     "number": 1058,
     "title": "tiffcrop: fix wrong pixels from a tiled bilevel input",
@@ -18,6 +38,26 @@
     "createdAt": "2026-11-30",
     "mergedAt": null,
     "author": "ilyas-mallah"
+  },
+  {
+    "repo": "webm/libwebp",
+    "number": 8645511,
+    "title": "Add -fbounds-safety annotations to mux and enable the flag",
+    "url": "https://chromium-review.googlesource.com/c/webm/libwebp/+/8645511",
+    "state": "merged",
+    "createdAt": "2026-10-23",
+    "mergedAt": "2026-11-19",
+    "author": "5270509"
+  },
+  {
+    "repo": "webm/libwebp",
+    "number": 8645510,
+    "title": "Prepare mux for -fbounds-safety adoption",
+    "url": "https://chromium-review.googlesource.com/c/webm/libwebp/+/8645510",
+    "state": "merged",
+    "createdAt": "2026-10-23",
+    "mergedAt": "2026-11-17",
+    "author": "5270509"
   },
   {
     "repo": "sgl-project/sglang",
@@ -90,6 +130,16 @@
     "author": "ilyas-mallah"
   },
   {
+    "repo": "webm/libvpx",
+    "number": 8765699,
+    "title": "vp8, vp9: require strictly decreasing ts_rate_decimator",
+    "url": "https://chromium-review.googlesource.com/c/webm/libvpx/+/8765699",
+    "state": "open",
+    "createdAt": "2026-11-08",
+    "mergedAt": null,
+    "author": "5270509"
+  },
+  {
     "repo": "sgl-project/sglang",
     "number": 48370,
     "title": "[Perf] gemma3: Fuse q_norm and k_norm into gemma_rmsnorm for rank above 2",
@@ -110,6 +160,26 @@
     "author": "ilyas-mallah"
   },
   {
+    "repo": "webm/libvpx",
+    "number": 8765697,
+    "title": "vp9: validate speed_per_layer in ctrl_set_svc_parameters",
+    "url": "https://chromium-review.googlesource.com/c/webm/libvpx/+/8765697",
+    "state": "open",
+    "createdAt": "2026-11-07",
+    "mergedAt": null,
+    "author": "5270509"
+  },
+  {
+    "repo": "webm/libvpx",
+    "number": 8750440,
+    "title": "vp8: reject multi-resolution encoders larger than the first",
+    "url": "https://chromium-review.googlesource.com/c/webm/libvpx/+/8750440",
+    "state": "open",
+    "createdAt": "2026-11-06",
+    "mergedAt": null,
+    "author": "5270509"
+  },
+  {
     "repo": "vllm-project/vllm",
     "number": 60438,
     "title": "[Bugfix] Fall back from DeepGEMM when nvcc is older than 12.9",
@@ -120,6 +190,16 @@
     "author": "ilyas-mallah"
   },
   {
+    "repo": "webm/libvpx",
+    "number": 8742890,
+    "title": "vp9: limit VP9E_SET_GF_CBR_BOOST_PCT to 1000",
+    "url": "https://chromium-review.googlesource.com/c/webm/libvpx/+/8742890",
+    "state": "open",
+    "createdAt": "2026-11-05",
+    "mergedAt": null,
+    "author": "5270509"
+  },
+  {
     "repo": "WebAssembly/wabt",
     "number": 2894,
     "title": "Fix rounding of hex float literals",
@@ -128,6 +208,16 @@
     "createdAt": "2026-10-21",
     "mergedAt": "2026-11-05",
     "author": "ilyas-mallah"
+  },
+  {
+    "repo": "webm/libvpx",
+    "number": 8710775,
+    "title": "vp8: reconfigure the encoder on VP8E_SET_SCALEMODE",
+    "url": "https://chromium-review.googlesource.com/c/webm/libvpx/+/8710775",
+    "state": "open",
+    "createdAt": "2026-11-04",
+    "mergedAt": null,
+    "author": "5270509"
   },
   {
     "repo": "llvm/llvm-project",

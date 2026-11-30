@@ -14,7 +14,7 @@ export const metadata: Metadata = pageMeta(
   "/cv/",
 );
 
-// The counts in the headings come from data/prs.json, which every build rewrites from GitHub and GitLab.
+// The counts in the headings come from data/prs.json, which every build rewrites from GitHub, GitLab and Gerrit.
 const prs = (n: number) => `${n} ${n === 1 ? "PR" : "PRs"}`;
 const LUAU_MERGED = prCount("luau-lang/luau", "merged");
 const LLVM_MERGED = prCount("llvm/llvm-project", "merged");

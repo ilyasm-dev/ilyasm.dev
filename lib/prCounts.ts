@@ -4,7 +4,7 @@ import type { Lang } from "@/lib/i18n";
 type Pr = { repo: string; number: number; state: "open" | "merged"; mergedAt?: string | null };
 const PRS = prsData as Pr[];
 
-// Pull requests of one state in one repo from data/prs.json, which every build rewrites from GitHub and GitLab. A PR in `except` is not counted.
+// Pull requests of one state in one repo from data/prs.json, which every build rewrites from GitHub, GitLab and Gerrit. A PR in `except` is not counted.
 export function prCount(repo: string, state: Pr["state"], except: number[] = []): number {
   return PRS.filter((p) => p.repo === repo && p.state === state && !except.includes(p.number)).length;
 }

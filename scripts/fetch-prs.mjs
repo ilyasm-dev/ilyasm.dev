@@ -1,11 +1,13 @@
-// Writes data/prs.json: GitHub pull requests and GitLab merge requests. Merged means merged into the repo's default branch,
-// or landed there by a bot (Copybara). A host that can't be read keeps its entries from the committed snapshot.
+// Writes data/prs.json: GitHub pull requests, GitLab merge requests and Gerrit changes. Merged means merged into the
+// repo's default branch, or landed there by a bot (Copybara). A host that can't be read keeps its snapshot entries.
 import { readFile, writeFile, mkdir } from "node:fs/promises";
 import { dirname, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 
 const GITHUB_LOGINS = ["ilyas-mallah", "green-real"];
 const GITLAB_LOGINS = ["ilyas-mallah"];
+const GERRIT_HOST = "chromium-review.googlesource.com";
+const GERRIT_ACCOUNTS = [5270509]; // account numbers on that host
 const EXCLUDED_OWNERS = new Set(["ilyas-mallah", "ilyasm-dev", "green-real"]);
 const OUT = resolve(dirname(fileURLToPath(import.meta.url)), "..", "data", "prs.json");
 
@@ -24,13 +26,15 @@ async function gh(url) {
   return res.json();
 }
 
-// No token, so the answer holds public merge requests only.
-async function gl(path) {
-  const url = `https://gitlab.com/api/v4/${path}`;
+// No token, so the answer holds public work only. Gerrit puts a )]}' line in front of its JSON.
+async function publicJson(url) {
   const res = await fetch(url, { headers: { "User-Agent": USER_AGENT }, signal: AbortSignal.timeout(20000) });
   if (!res.ok) throw new Error(`${url}: HTTP ${res.status}`);
-  return res.json();
+  return JSON.parse((await res.text()).replace(/^\)\]\}'/, ""));
 }
+
+const gl = (path) => publicJson(`https://gitlab.com/api/v4/${path}`);
+const gerrit = (path) => publicJson(`https://${GERRIT_HOST}/${path}`);
 
 async function fetchLogin(login) {
   const items = [];
@@ -160,7 +164,46 @@ async function gitlabPrs() {
   return prs;
 }
 
-const SOURCES = { "github.com": githubPrs, "gitlab.com": gitlabPrs };
+// A page that has a next one marks its last change with _more_changes.
+async function fetchChanges(account) {
+  const items = [];
+  for (let page = 1; page <= 10; page++) {
+    const body = await gerrit(`changes/?q=owner:${account}&n=100&S=${items.length}`);
+    items.push(...body);
+    if (!body.at(-1)?._more_changes) break;
+  }
+  return items.map((change) => ({ account, change }));
+}
+
+// The same rules again, with abandoned as closed and the project's HEAD as its default branch. No project here is personal.
+async function gerritChanges() {
+  const all = (await Promise.all(GERRIT_ACCOUNTS.map(fetchChanges))).flat();
+  if (all.length === 0) throw new Error("no changes returned");
+  const heads = new Map();
+  const prs = [];
+  for (const { account, change } of all) {
+    const { project, status } = change;
+    const merged = status === "MERGED";
+    if (!merged && status !== "NEW") continue;
+    if (merged) {
+      if (!heads.has(project)) heads.set(project, await gerrit(`projects/${encodeURIComponent(project)}/HEAD`));
+      if (`refs/heads/${change.branch}` !== heads.get(project)) continue;
+    }
+    prs.push({
+      repo: project,
+      number: change._number,
+      title: change.subject,
+      url: `https://${GERRIT_HOST}/c/${project}/+/${change._number}`,
+      state: merged ? "merged" : "open",
+      createdAt: change.created.slice(0, 10),
+      mergedAt: merged ? change.submitted.slice(0, 10) : null,
+      author: String(account),
+    });
+  }
+  return prs;
+}
+
+const SOURCES = { "github.com": githubPrs, "gitlab.com": gitlabPrs, [GERRIT_HOST]: gerritChanges };
 
 async function readSnapshot() {
   try {
@@ -189,5 +232,5 @@ if (results.some((r) => r.fresh) && (snapshot || results.every((r) => r.fresh)))
   prs.sort((a, b) => (b.mergedAt ?? b.createdAt).localeCompare(a.mergedAt ?? a.createdAt) || b.number - a.number);
   await mkdir(dirname(OUT), { recursive: true });
   await writeFile(OUT, JSON.stringify(prs, null, 2) + "\n");
-  console.log(`fetch-prs: wrote ${prs.length} pull and merge requests`);
+  console.log(`fetch-prs: wrote ${prs.length} pull requests, merge requests and changes`);
 }

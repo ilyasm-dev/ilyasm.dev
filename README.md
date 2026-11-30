@@ -33,4 +33,4 @@ English pages live in `app/(en)/`, Dutch ones in `app/(nl)/nl/`. Each group has 
 
 ## Deploy
 
-`npm run build` first runs `scripts/fetch-prs.mjs`, which writes `data/prs.json` from the GitHub search API (open and merged pull requests by `ilyas-mallah` and `green-real` in other people's repos). If the fetch fails, the committed snapshot is used and the build continues. `.github/workflows/deploy.yml` builds on every push to `main` and daily, then deploys `out/` to GitHub Pages (Settings, Pages, "Source: GitHub Actions").
+`npm run build` first runs `scripts/fetch-prs.mjs`, which writes `data/prs.json`: open and merged pull requests by `ilyas-mallah` and `green-real` from the GitHub search API, and merge requests by `ilyas-mallah` from the anonymous GitLab API (gitlab.com), both in other people's projects only. If one host fails, its entries come from the committed snapshot and the build continues. `.github/workflows/deploy.yml` builds on every push to `main` and daily, then deploys `out/` to GitHub Pages (Settings, Pages, "Source: GitHub Actions").

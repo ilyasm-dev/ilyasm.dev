@@ -1,13 +1,16 @@
-// Writes data/prs.json from the GitHub search API. Merged means merged into the repo's default branch, or closed by a landing bot (Copybara) with a commit on it. On any failure the committed snapshot stays and the build goes on.
+// Writes data/prs.json: GitHub pull requests and GitLab merge requests. Merged means merged into the repo's default branch,
+// or landed there by a bot (Copybara). A host that can't be read keeps its entries from the committed snapshot.
 import { readFile, writeFile, mkdir } from "node:fs/promises";
 import { dirname, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 
-const LOGINS = ["ilyas-mallah", "green-real"];
+const GITHUB_LOGINS = ["ilyas-mallah", "green-real"];
+const GITLAB_LOGINS = ["ilyas-mallah"];
 const EXCLUDED_OWNERS = new Set(["ilyas-mallah", "ilyasm-dev", "green-real"]);
 const OUT = resolve(dirname(fileURLToPath(import.meta.url)), "..", "data", "prs.json");
 
-const HEADERS = { Accept: "application/vnd.github+json", "User-Agent": "ilyasm-dev-build" };
+const USER_AGENT = "ilyasm-dev-build";
+const HEADERS = { Accept: "application/vnd.github+json", "User-Agent": USER_AGENT };
 let token = process.env.GITHUB_TOKEN;
 
 async function gh(url) {
@@ -17,6 +20,14 @@ async function gh(url) {
     token = undefined; // a bad token must not block public data
     res = await fetch(url, { headers: withAuth(), signal: AbortSignal.timeout(20000) });
   }
+  if (!res.ok) throw new Error(`${url}: HTTP ${res.status}`);
+  return res.json();
+}
+
+// No token, so the answer holds public merge requests only.
+async function gl(path) {
+  const url = `https://gitlab.com/api/v4/${path}`;
+  const res = await fetch(url, { headers: { "User-Agent": USER_AGENT }, signal: AbortSignal.timeout(20000) });
   if (!res.ok) throw new Error(`${url}: HTTP ${res.status}`);
   return res.json();
 }
@@ -84,7 +95,7 @@ function convert({ login, i }) {
 }
 
 // Closed PRs without merged_at stay dropped unless a landing bot closed them. Newest first, capped, and an API error
-// throws so the committed snapshot stays.
+// throws, so GitHub's snapshot entries stay.
 async function resolveClosed(closed) {
   closed.sort((a, b) => b.closedUnmerged.localeCompare(a.closedUnmerged));
   const landed = [];
@@ -98,23 +109,85 @@ async function resolveClosed(closed) {
   return landed;
 }
 
-try {
-  const all = (await Promise.all(LOGINS.map(fetchLogin))).flat();
+async function githubPrs() {
+  const all = (await Promise.all(GITHUB_LOGINS.map(fetchLogin))).flat();
+  if (all.length === 0) throw new Error("no pull requests returned");
   const converted = all.map(convert).filter(Boolean);
   const candidates = [...converted.filter((pr) => !pr.closedUnmerged), ...(await resolveClosed(converted.filter((pr) => pr.closedUnmerged)))];
   const prs = [];
   for (const { closedUnmerged, ...pr } of candidates) {
     if (pr.state !== "merged" || (await mergedIntoDefault(pr))) prs.push(pr);
   }
+  return prs;
+}
+
+async function fetchMrs(login) {
+  const items = [];
+  for (let page = 1; page <= 10; page++) {
+    const body = await gl(`merge_requests?author_username=${login}&scope=all&per_page=100&page=${page}`);
+    items.push(...body);
+    if (body.length < 100) break;
+  }
+  return items.map((mr) => ({ login, mr }));
+}
+
+// The same rules as for GitHub: other people's projects, closed without a merge dropped, merged into the default branch.
+async function gitlabPrs() {
+  const all = (await Promise.all(GITLAB_LOGINS.map(fetchMrs))).flat();
+  if (all.length === 0) throw new Error("no merge requests returned");
+  const branches = new Map();
+  const prs = [];
+  for (const { login, mr } of all) {
+    const repo = mr.references.full.split("!")[0];
+    if (EXCLUDED_OWNERS.has(repo.split("/")[0]) || mr.state === "closed") continue;
+    const merged = mr.state === "merged";
+    if (merged) {
+      const id = mr.target_project_id;
+      if (!branches.has(id)) branches.set(id, (await gl(`projects/${id}`)).default_branch);
+      if (mr.target_branch !== branches.get(id)) continue;
+    }
+    prs.push({
+      repo,
+      number: mr.iid,
+      title: mr.title.replace(/^Draft: /, ""),
+      url: mr.web_url,
+      state: merged ? "merged" : "open",
+      createdAt: mr.created_at.slice(0, 10),
+      mergedAt: merged ? mr.merged_at.slice(0, 10) : null,
+      author: login,
+    });
+  }
+  return prs;
+}
+
+const SOURCES = { "github.com": githubPrs, "gitlab.com": gitlabPrs };
+
+async function readSnapshot() {
+  try {
+    return JSON.parse(await readFile(OUT, "utf8"));
+  } catch {
+    return null;
+  }
+}
+
+const snapshot = await readSnapshot();
+const results = await Promise.all(
+  Object.entries(SOURCES).map(async ([host, fetchHost]) => {
+    try {
+      return { fresh: true, prs: await fetchHost() };
+    } catch (err) {
+      const kept = (snapshot ?? []).filter((pr) => new URL(pr.url).host === host);
+      console.warn(`fetch-prs: ${host} failed (${err.message}). Keeping ${kept.length} from the committed snapshot.`);
+      return { fresh: false, prs: kept };
+    }
+  }),
+);
+
+// With nothing fresh, or no snapshot to fill a failed host, the file stays as it is.
+if (results.some((r) => r.fresh) && (snapshot || results.every((r) => r.fresh))) {
+  const prs = results.flatMap((r) => r.prs);
   prs.sort((a, b) => (b.mergedAt ?? b.createdAt).localeCompare(a.mergedAt ?? a.createdAt) || b.number - a.number);
-  if (prs.length === 0) throw new Error("no pull requests returned");
   await mkdir(dirname(OUT), { recursive: true });
   await writeFile(OUT, JSON.stringify(prs, null, 2) + "\n");
-  console.log(`fetch-prs: wrote ${prs.length} pull requests`);
-} catch (err) {
-  let kept = "no snapshot";
-  try {
-    kept = `${JSON.parse(await readFile(OUT, "utf8")).length} pull requests in the committed snapshot`;
-  } catch {}
-  console.warn(`fetch-prs: fetch failed (${err.message}). Keeping ${kept}.`);
+  console.log(`fetch-prs: wrote ${prs.length} pull and merge requests`);
 }

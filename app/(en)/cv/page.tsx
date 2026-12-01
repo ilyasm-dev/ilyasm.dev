@@ -236,8 +236,8 @@ export default function Cv() {
             </li>
             <li>
               <p>
-                <strong>Lute FFI</strong> is a specification and five-milestone implementation of a C foreign function interface for
-                Lute, with full Luau types. It is not yet public.
+                <strong>Lute FFI</strong> is a specification and six-milestone implementation of a C foreign function interface for
+                Lute, with full Luau types. The implementation is not yet public.
               </p>
             </li>
           </ul>

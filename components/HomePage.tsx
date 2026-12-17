@@ -82,7 +82,7 @@ const AREA_ART = [GaugeHalf, DatabaseMove, BillClimb, ShieldInput];
 // Highlights are from the hub's contributions/README.md. The full list is data/prs.json, written at build time by scripts/fetch-prs.mjs.
 // The advisory is shown at the level of its public page only: the credit and the fixed versions.
 const HIGHLIGHTS: { name: string; icon: LucideIcon; href: string; status: StatusKind }[] = [
-  { name: "vLLM", icon: Server, href: "https://github.com/vllm-project/vllm/pull/60464", status: "review" },
+  { name: "vLLM", icon: Server, href: "https://github.com/vllm-project/vllm/pull/60464", status: "merged" },
   { name: "Wasmtime", icon: Award, href: "https://github.com/bytecodealliance/wasmtime/security/advisories/GHSA-mghf-wjfp-p5xm", status: "done" },
   { name: "Wasmtime", icon: Cpu, href: "https://github.com/bytecodealliance/wasmtime/pull/14778", status: "merged" },
   { name: "wabt", icon: ShieldCheck, href: "https://github.com/WebAssembly/wabt/pull/2874", status: "merged" },

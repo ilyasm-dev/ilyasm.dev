@@ -273,7 +273,7 @@ export const nl: Copy = {
     contributedTo: "Bijgedragen aan",
     highlights: [
       {
-        status: "PR's open",
+        status: "gemerged",
         metric: (
           <>
             Tot <span className="val-good">52%</span> meer outputtokens per seconde

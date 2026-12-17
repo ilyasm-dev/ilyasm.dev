@@ -265,7 +265,7 @@ export const en: Copy = {
     contributedTo: "Contributed to",
     highlights: [
       {
-        status: "PRs open",
+        status: "merged",
         metric: (
           <>
             Up to <span className="val-good">52%</span> more output tokens per second

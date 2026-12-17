@@ -20,6 +20,7 @@ const LUAU_MERGED = prCount("luau-lang/luau", "merged");
 const LLVM_MERGED = prCount("llvm/llvm-project", "merged");
 const LLVM_OPEN = prCount("llvm/llvm-project", "open");
 const VLLM_OPEN = prCount("vllm-project/vllm", "open");
+const VLLM_MERGED = prCount("vllm-project/vllm", "merged");
 const LLAMA_OPEN = prCount("ggml-org/llama.cpp", "open");
 const OCTOBER_MERGED = mergedInMonth(
   ["bytecodealliance/wasmtime", "WebAssembly/wabt", "mruby/mruby", "gfx-rs/wgpu"],
@@ -169,7 +170,7 @@ export default function Cv() {
                   <strong>vLLM</strong>
                 </span>
                 <span className="cv-when">
-                  {countWord(VLLM_OPEN, "en")} {VLLM_OPEN === 1 ? "PR" : "PRs"} in review
+                  {VLLM_MERGED} merged, {countWord(VLLM_OPEN, "en")} {VLLM_OPEN === 1 ? "PR" : "PRs"} in review
                 </span>
               </p>
               <ul>

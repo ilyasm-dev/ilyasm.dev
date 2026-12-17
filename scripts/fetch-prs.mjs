@@ -1,5 +1,6 @@
 // Writes data/prs.json: GitHub pull requests, GitLab merge requests and Gerrit changes. Merged means merged into the
-// repo's default branch, or landed there by a bot (Copybara). A host that can't be read keeps its snapshot entries.
+// repo's default branch, or landed there by a bot (Copybara). A host that can't be read keeps its snapshot entries and
+// says so as a workflow warning.
 import { readFile, writeFile, mkdir } from "node:fs/promises";
 import { dirname, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
@@ -26,14 +27,39 @@ async function gh(url) {
   return res.json();
 }
 
+class HttpError extends Error {
+  constructor(url, status) {
+    super(`${url}: HTTP ${status}`);
+    this.status = status;
+  }
+}
+
 // No token, so the answer holds public work only. Gerrit puts a )]}' line in front of its JSON.
 async function publicJson(url) {
   const res = await fetch(url, { headers: { "User-Agent": USER_AGENT }, signal: AbortSignal.timeout(20000) });
-  if (!res.ok) throw new Error(`${url}: HTTP ${res.status}`);
+  if (!res.ok) throw new HttpError(url, res.status);
   return JSON.parse((await res.text()).replace(/^\)\]\}'/, ""));
 }
 
-const gl = (path) => publicJson(`https://gitlab.com/api/v4/${path}`);
+// A project that limits merge requests to its members answers 403 on its own list and leaves its merge requests out of
+// the global author list with no error. GITLAB_TOKEN (read_api) lifts that, and without it each tracked MR falls back
+// to the project's public commits.
+let gitlabToken = process.env.GITLAB_TOKEN;
+async function gl(path) {
+  const url = `https://gitlab.com/api/v4/${path}`;
+  const send = () =>
+    fetch(url, {
+      headers: gitlabToken ? { "User-Agent": USER_AGENT, "PRIVATE-TOKEN": gitlabToken } : { "User-Agent": USER_AGENT },
+      signal: AbortSignal.timeout(20000),
+    });
+  let res = await send();
+  if (res.status === 401 && gitlabToken) {
+    gitlabToken = undefined; // a bad token must not block public data
+    res = await send();
+  }
+  if (!res.ok) throw new HttpError(url, res.status);
+  return res.json();
+}
 const gerrit = (path) => publicJson(`https://${GERRIT_HOST}/${path}`);
 
 async function fetchLogin(login) {
@@ -132,34 +158,85 @@ async function fetchMrs(login) {
     items.push(...body);
     if (body.length < 100) break;
   }
-  return items.map((mr) => ({ login, mr }));
+  return items;
+}
+
+const gitlabBranches = new Map();
+async function gitlabDefaultBranch(project) {
+  if (!gitlabBranches.has(project)) gitlabBranches.set(project, (await gl(`projects/${project}`)).default_branch);
+  return gitlabBranches.get(project);
 }
 
 // The same rules as for GitHub: other people's projects, closed without a merge dropped, merged into the default branch.
-async function gitlabPrs() {
-  const all = (await Promise.all(GITLAB_LOGINS.map(fetchMrs))).flat();
-  if (all.length === 0) throw new Error("no merge requests returned");
-  const branches = new Map();
-  const prs = [];
-  for (const { login, mr } of all) {
-    const repo = mr.references.full.split("!")[0];
-    if (EXCLUDED_OWNERS.has(repo.split("/")[0]) || mr.state === "closed") continue;
-    const merged = mr.state === "merged";
-    if (merged) {
-      const id = mr.target_project_id;
-      if (!branches.has(id)) branches.set(id, (await gl(`projects/${id}`)).default_branch);
-      if (mr.target_branch !== branches.get(id)) continue;
+async function mrToPr(mr, login) {
+  const repo = mr.references.full.split("!")[0];
+  if (EXCLUDED_OWNERS.has(repo.split("/")[0]) || mr.state === "closed") return null;
+  const merged = mr.state === "merged";
+  if (merged && mr.target_branch !== (await gitlabDefaultBranch(mr.target_project_id))) return null;
+  return {
+    repo,
+    number: mr.iid,
+    title: mr.title.replace(/^Draft: /, ""),
+    url: mr.web_url,
+    state: merged ? "merged" : "open",
+    createdAt: mr.created_at.slice(0, 10),
+    mergedAt: merged ? mr.merged_at.slice(0, 10) : null,
+    author: login,
+  };
+}
+
+// For a merge request in a members-only project. GitLab writes "See merge request <repo>!<iid>" into the merge commit
+// on the default branch, and commits stay public. The newest commits since the earliest createdAt are read once per repo.
+const MAX_COMMIT_PAGES = 20;
+const mergeCommits = new Map();
+async function mergeCommitsOf(repo, since) {
+  if (!mergeCommits.has(repo)) {
+    const project = encodeURIComponent(repo);
+    const branch = encodeURIComponent(await gitlabDefaultBranch(project));
+    const commits = [];
+    for (let page = 1; page <= MAX_COMMIT_PAGES; page++) {
+      const body = await gl(`projects/${project}/repository/commits?ref_name=${branch}&since=${since}T00:00:00Z&per_page=100&page=${page}`);
+      commits.push(...body);
+      if (body.length < 100) break;
     }
-    prs.push({
-      repo,
-      number: mr.iid,
-      title: mr.title.replace(/^Draft: /, ""),
-      url: mr.web_url,
-      state: merged ? "merged" : "open",
-      createdAt: mr.created_at.slice(0, 10),
-      mergedAt: merged ? mr.merged_at.slice(0, 10) : null,
-      author: login,
-    });
+    mergeCommits.set(repo, commits);
+  }
+  return mergeCommits.get(repo);
+}
+
+// One tracked entry of the snapshot, read straight from its MR when GitLab allows it, else from the merge commit. An
+// MR with no merge commit stays as the snapshot has it, and the workflow says its state could not be read.
+async function resolveTracked(entry, earliest) {
+  const repo = entry.repo;
+  try {
+    const mr = await gl(`projects/${encodeURIComponent(repo)}/merge_requests/${entry.number}`);
+    return await mrToPr(mr, entry.author);
+  } catch (err) {
+    if (!(err instanceof HttpError) || ![401, 403, 404].includes(err.status)) throw err;
+  }
+  const trailer = `merge request ${repo}!${entry.number}`;
+  const hit = (await mergeCommitsOf(repo, earliest.get(repo))).find((c) => c.message.includes(trailer) && c.parent_ids.length > 1);
+  if (hit) return { ...entry, state: "merged", mergedAt: hit.committed_date.slice(0, 10) };
+  if (entry.state === "merged") return entry;
+  console.warn(`::warning::fetch-prs: ${repo}!${entry.number} can't be read (merge requests are members only) and has no merge commit, so it stays ${entry.state} from the snapshot. A closed MR would show here until the snapshot is edited.`);
+  return entry;
+}
+
+// Listed merge requests plus every GitLab entry of the snapshot that the list left out. A project hidden from the list
+// never shows a new MR, so one that is not in the snapshot needs GITLAB_TOKEN or an edit of data/prs.json.
+async function gitlabPrs(snapshot) {
+  const listed = (await Promise.all(GITLAB_LOGINS.map(async (login) => (await fetchMrs(login)).map((mr) => ({ login, mr }))))).flat();
+  const prs = (await Promise.all(listed.map(({ login, mr }) => mrToPr(mr, login)))).filter(Boolean);
+  const seen = new Set(prs.map((pr) => pr.url));
+  const tracked = (snapshot ?? []).filter((pr) => new URL(pr.url).host === "gitlab.com" && !seen.has(pr.url));
+  if (listed.length === 0 && tracked.length === 0) throw new Error("no merge requests returned and none tracked");
+  const earliest = new Map();
+  for (const pr of tracked) {
+    if (!earliest.has(pr.repo) || pr.createdAt < earliest.get(pr.repo)) earliest.set(pr.repo, pr.createdAt);
+  }
+  for (const entry of tracked) {
+    const pr = await resolveTracked(entry, earliest);
+    if (pr) prs.push(pr);
   }
   return prs;
 }
@@ -217,10 +294,10 @@ const snapshot = await readSnapshot();
 const results = await Promise.all(
   Object.entries(SOURCES).map(async ([host, fetchHost]) => {
     try {
-      return { fresh: true, prs: await fetchHost() };
+      return { fresh: true, prs: await fetchHost(snapshot) };
     } catch (err) {
       const kept = (snapshot ?? []).filter((pr) => new URL(pr.url).host === host);
-      console.warn(`fetch-prs: ${host} failed (${err.message}). Keeping ${kept.length} from the committed snapshot.`);
+      console.warn(`::warning::fetch-prs: ${host} failed (${err.message}). Keeping ${kept.length} from the committed snapshot.`);
       return { fresh: false, prs: kept };
     }
   }),

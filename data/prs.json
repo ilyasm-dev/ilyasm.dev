@@ -1,5 +1,215 @@
 [
   {
+    "repo": "vllm-project/vllm",
+    "number": 75102,
+    "title": "[Bugfix][Frontend] Report raw token bytes in Python frontend logprobs",
+    "url": "https://github.com/vllm-project/vllm/pull/75102",
+    "state": "open",
+    "createdAt": "2026-12-17",
+    "mergedAt": null,
+    "author": "ilyas-mallah"
+  },
+  {
+    "repo": "bytecodealliance/wasmtime",
+    "number": 15714,
+    "title": "Cranelift: fail cleanly on functions too large for Windows Arm64 unwind info",
+    "url": "https://github.com/bytecodealliance/wasmtime/pull/15714",
+    "state": "open",
+    "createdAt": "2026-12-17",
+    "mergedAt": null,
+    "author": "ilyas-mallah"
+  },
+  {
+    "repo": "gfx-rs/wgpu",
+    "number": 11490,
+    "title": "[naga glsl-in] Run the condition of a do-while loop when the body continues",
+    "url": "https://github.com/gfx-rs/wgpu/pull/11490",
+    "state": "open",
+    "createdAt": "2026-12-17",
+    "mergedAt": null,
+    "author": "ilyas-mallah"
+  },
+  {
+    "repo": "mruby/mruby",
+    "number": 8067,
+    "title": "mruby-io: stop gets(limit) at a newline",
+    "url": "https://github.com/mruby/mruby/pull/8067",
+    "state": "open",
+    "createdAt": "2026-12-17",
+    "mergedAt": null,
+    "author": "ilyas-mallah"
+  },
+  {
+    "repo": "WebAssembly/wabt",
+    "number": 2940,
+    "title": "Report an unknown argument type or export name in wasm-interp --run-export",
+    "url": "https://github.com/WebAssembly/wabt/pull/2940",
+    "state": "open",
+    "createdAt": "2026-12-17",
+    "mergedAt": null,
+    "author": "ilyas-mallah"
+  },
+  {
+    "repo": "wasm-micro-runtime/wasm-micro-runtime",
+    "number": 5172,
+    "title": "fix(sock_addr_resolve): allow addr_info_size of 0",
+    "url": "https://github.com/wasm-micro-runtime/wasm-micro-runtime/pull/5172",
+    "state": "merged",
+    "createdAt": "2026-10-20",
+    "mergedAt": "2026-12-16",
+    "author": "ilyas-mallah"
+  },
+  {
+    "repo": "vllm-project/vllm",
+    "number": 60464,
+    "title": "[Perf] Pick the SM90 block-FP8 CUTLASS kernel by M size, not M % 4",
+    "url": "https://github.com/vllm-project/vllm/pull/60464",
+    "state": "merged",
+    "createdAt": "2026-10-07",
+    "mergedAt": "2026-12-14",
+    "author": "ilyas-mallah"
+  },
+  {
+    "repo": "bytecodealliance/wasmtime",
+    "number": 15420,
+    "title": "serve: keep accepting connections after an accept error",
+    "url": "https://github.com/bytecodealliance/wasmtime/pull/15420",
+    "state": "merged",
+    "createdAt": "2026-11-21",
+    "mergedAt": "2026-12-14",
+    "author": "ilyas-mallah"
+  },
+  {
+    "repo": "bytecodealliance/wasmtime",
+    "number": 15614,
+    "title": "cranelift: emit pending veneers before the separate constant pool",
+    "url": "https://github.com/bytecodealliance/wasmtime/pull/15614",
+    "state": "merged",
+    "createdAt": "2026-12-07",
+    "mergedAt": "2026-12-07",
+    "author": "ilyas-mallah"
+  },
+  {
+    "repo": "meta/zstd",
+    "number": 4832,
+    "title": "fuzz: check ZSTD_decompressBound() against declared sizes",
+    "url": "https://github.com/meta/zstd/pull/4832",
+    "state": "merged",
+    "createdAt": "2026-10-09",
+    "mergedAt": "2026-12-07",
+    "author": "ilyas-mallah"
+  },
+  {
+    "repo": "axboe/liburing",
+    "number": 1684,
+    "title": "[GIT PULL] man: document submit_and_wait_timeout returning without a CQE",
+    "url": "https://github.com/axboe/liburing/pull/1684",
+    "state": "merged",
+    "createdAt": "2026-12-02",
+    "mergedAt": "2026-12-06",
+    "author": "ilyas-mallah"
+  },
+  {
+    "repo": "axboe/liburing",
+    "number": 1683,
+    "title": "[GIT PULL] src/setup: set up the SQ array and IOPOLL flag in io_uring_queue_mmap()",
+    "url": "https://github.com/axboe/liburing/pull/1683",
+    "state": "merged",
+    "createdAt": "2026-11-30",
+    "mergedAt": "2026-12-06",
+    "author": "ilyas-mallah"
+  },
+  {
+    "repo": "meta/zstd",
+    "number": 4834,
+    "title": "decompress: return the skippable header size from ZSTD_frameHeaderSize()",
+    "url": "https://github.com/meta/zstd/pull/4834",
+    "state": "merged",
+    "createdAt": "2026-10-09",
+    "mergedAt": "2026-12-04",
+    "author": "ilyas-mallah"
+  },
+  {
+    "repo": "google/nsjail",
+    "number": 367,
+    "title": "cgroup: cap RAM when only cgroup_mem_memsw_max is set",
+    "url": "https://github.com/google/nsjail/pull/367",
+    "state": "merged",
+    "createdAt": "2026-10-21",
+    "mergedAt": "2026-12-04",
+    "author": "ilyas-mallah"
+  },
+  {
+    "repo": "KhronosGroup/SPIRV-Tools",
+    "number": 7050,
+    "title": "spirv-opt: Ignore users outside basic blocks in loop peeling and fusion",
+    "url": "https://github.com/KhronosGroup/SPIRV-Tools/pull/7050",
+    "state": "merged",
+    "createdAt": "2026-11-20",
+    "mergedAt": "2026-12-03",
+    "author": "ilyas-mallah"
+  },
+  {
+    "repo": "bytecodealliance/wasmtime",
+    "number": 15503,
+    "title": "pulley: Fix i128 loads and stores",
+    "url": "https://github.com/bytecodealliance/wasmtime/pull/15503",
+    "state": "merged",
+    "createdAt": "2026-12-02",
+    "mergedAt": "2026-12-02",
+    "author": "ilyas-mallah"
+  },
+  {
+    "repo": "bytecodealliance/wasmtime",
+    "number": 15496,
+    "title": "aarch64: Implement vector unordered float comparisons",
+    "url": "https://github.com/bytecodealliance/wasmtime/pull/15496",
+    "state": "merged",
+    "createdAt": "2026-12-01",
+    "mergedAt": "2026-12-02",
+    "author": "ilyas-mallah"
+  },
+  {
+    "repo": "libarchive/libarchive",
+    "number": 3934,
+    "title": "iso9660: Free the hardlink node when the target is already registered",
+    "url": "https://github.com/libarchive/libarchive/pull/3934",
+    "state": "open",
+    "createdAt": "2026-12-02",
+    "mergedAt": null,
+    "author": "ilyas-mallah"
+  },
+  {
+    "repo": "gfx-rs/wgpu",
+    "number": 11197,
+    "title": "[naga spv-out] Use unsigned ones for Restrict image coordinate bounds",
+    "url": "https://github.com/gfx-rs/wgpu/pull/11197",
+    "state": "open",
+    "createdAt": "2026-12-01",
+    "mergedAt": null,
+    "author": "ilyas-mallah"
+  },
+  {
+    "repo": "libarchive/libarchive",
+    "number": 3933,
+    "title": "xar: Register a hardlink only once per file",
+    "url": "https://github.com/libarchive/libarchive/pull/3933",
+    "state": "open",
+    "createdAt": "2026-12-01",
+    "mergedAt": null,
+    "author": "ilyas-mallah"
+  },
+  {
+    "repo": "libtiff/libtiff",
+    "number": 1058,
+    "title": "tiffcrop: fix wrong pixels from a tiled bilevel input",
+    "url": "https://gitlab.com/libtiff/libtiff/-/merge_requests/1058",
+    "state": "merged",
+    "createdAt": "2026-11-30",
+    "mergedAt": "2026-12-01",
+    "author": "ilyas-mallah"
+  },
+  {
     "repo": "webm/libvpx",
     "number": 8713381,
     "title": "vpxdec: reallocate the scaled image on a format change",
@@ -20,13 +230,73 @@
     "author": "5270509"
   },
   {
-    "repo": "libtiff/libtiff",
-    "number": 1058,
-    "title": "tiffcrop: fix wrong pixels from a tiled bilevel input",
-    "url": "https://gitlab.com/libtiff/libtiff/-/merge_requests/1058",
+    "repo": "sgl-project/sglang",
+    "number": 54203,
+    "title": "[Perf] gpt-oss: Default to FA4 attention on SM120 for BF16 KV caches",
+    "url": "https://github.com/sgl-project/sglang/pull/54203",
     "state": "open",
     "createdAt": "2026-11-30",
     "mergedAt": null,
+    "author": "ilyas-mallah"
+  },
+  {
+    "repo": "envoyproxy/envoy",
+    "number": 49701,
+    "title": "dynamic_modules: fix Rust SDK destroy aliasing",
+    "url": "https://github.com/envoyproxy/envoy/pull/49701",
+    "state": "merged",
+    "createdAt": "2026-11-30",
+    "mergedAt": "2026-11-30",
+    "author": "ilyas-mallah"
+  },
+  {
+    "repo": "mruby/mruby",
+    "number": 7890,
+    "title": "object.c: compare a pair of Integers by value in mrb_equal_in_c",
+    "url": "https://github.com/mruby/mruby/pull/7890",
+    "state": "merged",
+    "createdAt": "2026-11-30",
+    "mergedAt": "2026-11-30",
+    "author": "ilyas-mallah"
+  },
+  {
+    "repo": "libarchive/libarchive",
+    "number": 3930,
+    "title": "write_disk: Release resources when freeing a FATAL writer",
+    "url": "https://github.com/libarchive/libarchive/pull/3930",
+    "state": "open",
+    "createdAt": "2026-11-30",
+    "mergedAt": null,
+    "author": "ilyas-mallah"
+  },
+  {
+    "repo": "luau-lang/lute",
+    "number": 1464,
+    "title": "Fixes task.defer, task.delay and task.spawn reviving a dead thread when given arguments",
+    "url": "https://github.com/luau-lang/lute/pull/1464",
+    "state": "open",
+    "createdAt": "2026-11-30",
+    "mergedAt": null,
+    "author": "ilyas-mallah"
+  },
+  {
+    "repo": "luau-lang/lute",
+    "number": 1457,
+    "title": "Fixes lute lint crashing on violations inside table types",
+    "url": "https://github.com/luau-lang/lute/pull/1457",
+    "state": "merged",
+    "createdAt": "2026-11-28",
+    "mergedAt": "2026-11-30",
+    "author": "ilyas-mallah"
+  },
+  {
+    "repo": "luau-lang/lute",
+    "number": 1447,
+    "title": "Fixes crashes and lost calls when a vm.create worker is called repeatedly",
+    "url": "https://github.com/luau-lang/lute/pull/1447",
+    "state": "merged",
+    "createdAt": "2026-11-23",
+    "mergedAt": "2026-11-30",
     "author": "ilyas-mallah"
   },
   {
@@ -34,9 +304,159 @@
     "number": 1057,
     "title": "addtiffo: fix a heap over-read with -r average on tall strips",
     "url": "https://gitlab.com/libtiff/libtiff/-/merge_requests/1057",
-    "state": "open",
+    "state": "merged",
     "createdAt": "2026-11-30",
+    "mergedAt": "2026-11-30",
+    "author": "ilyas-mallah"
+  },
+  {
+    "repo": "onnx/onnx",
+    "number": 8663,
+    "title": "fix(shape_inference): bound allocations sized by model values",
+    "url": "https://github.com/onnx/onnx/pull/8663",
+    "state": "merged",
+    "createdAt": "2026-10-25",
+    "mergedAt": "2026-11-27",
+    "author": "ilyas-mallah"
+  },
+  {
+    "repo": "sgl-project/sglang",
+    "number": 53246,
+    "title": "[Fix] logprob: Keep the last vocabulary id in prompt logprobs",
+    "url": "https://github.com/sgl-project/sglang/pull/53246",
+    "state": "open",
+    "createdAt": "2026-11-26",
     "mergedAt": null,
+    "author": "ilyas-mallah"
+  },
+  {
+    "repo": "luau-lang/lute",
+    "number": 1453,
+    "title": "Fixes @std/json decoding \\u0001 as a backslash and \\u005cn as a newline",
+    "url": "https://github.com/luau-lang/lute/pull/1453",
+    "state": "open",
+    "createdAt": "2026-11-26",
+    "mergedAt": null,
+    "author": "ilyas-mallah"
+  },
+  {
+    "repo": "bytecodealliance/wasmtime",
+    "number": 15344,
+    "title": "Cranelift: add an option to keep constant pools out of executable pages",
+    "url": "https://github.com/bytecodealliance/wasmtime/pull/15344",
+    "state": "merged",
+    "createdAt": "2026-11-18",
+    "mergedAt": "2026-11-25",
+    "author": "ilyas-mallah"
+  },
+  {
+    "repo": "llvm/llvm-project",
+    "number": 234871,
+    "title": "[X86] Expand VASTART_SAVE_XMM_REGS outside the entry block",
+    "url": "https://github.com/llvm/llvm-project/pull/234871",
+    "state": "merged",
+    "createdAt": "2026-10-23",
+    "mergedAt": "2026-11-24",
+    "author": "ilyas-mallah"
+  },
+  {
+    "repo": "libarchive/libarchive",
+    "number": 3884,
+    "title": "lha: Set an error message when a pathname cannot be converted",
+    "url": "https://github.com/libarchive/libarchive/pull/3884",
+    "state": "merged",
+    "createdAt": "2026-11-24",
+    "mergedAt": "2026-11-24",
+    "author": "ilyas-mallah"
+  },
+  {
+    "repo": "luau-lang/lute",
+    "number": 1452,
+    "title": "Fixes vm.create calls that end the script early, return late or spin the caller",
+    "url": "https://github.com/luau-lang/lute/pull/1452",
+    "state": "open",
+    "createdAt": "2026-11-24",
+    "mergedAt": null,
+    "author": "ilyas-mallah"
+  },
+  {
+    "repo": "libarchive/libarchive",
+    "number": 3875,
+    "title": "cpio: Use assertEqualInt after freeing the archive in the uid test",
+    "url": "https://github.com/libarchive/libarchive/pull/3875",
+    "state": "merged",
+    "createdAt": "2026-11-22",
+    "mergedAt": "2026-11-23",
+    "author": "ilyas-mallah"
+  },
+  {
+    "repo": "libarchive/libarchive",
+    "number": 3874,
+    "title": "Set errno and an error message wherever a reader fails without one",
+    "url": "https://github.com/libarchive/libarchive/pull/3874",
+    "state": "merged",
+    "createdAt": "2026-11-22",
+    "mergedAt": "2026-11-23",
+    "author": "ilyas-mallah"
+  },
+  {
+    "repo": "WebAssembly/wabt",
+    "number": 2898,
+    "title": "[interp] Fix tail calls to host functions that trap or return to the host",
+    "url": "https://github.com/WebAssembly/wabt/pull/2898",
+    "state": "merged",
+    "createdAt": "2026-10-22",
+    "mergedAt": "2026-11-23",
+    "author": "ilyas-mallah"
+  },
+  {
+    "repo": "PrimeIntellect-ai/prime-rl",
+    "number": 4670,
+    "title": "fix(tools): quantize fused MoE experts in the FP8 export for Qwen3.5 and Qwen3.6",
+    "url": "https://github.com/PrimeIntellect-ai/prime-rl/pull/4670",
+    "state": "open",
+    "createdAt": "2026-11-22",
+    "mergedAt": null,
+    "author": "ilyas-mallah"
+  },
+  {
+    "repo": "libarchive/libarchive",
+    "number": 3870,
+    "title": "cpio: Set an error message when the archive is truncated",
+    "url": "https://github.com/libarchive/libarchive/pull/3870",
+    "state": "merged",
+    "createdAt": "2026-11-20",
+    "mergedAt": "2026-11-22",
+    "author": "ilyas-mallah"
+  },
+  {
+    "repo": "WebAssembly/wabt",
+    "number": 2920,
+    "title": "[cmake] Ignore the non-target-directive diagnostic of CMake 4.5",
+    "url": "https://github.com/WebAssembly/wabt/pull/2920",
+    "state": "merged",
+    "createdAt": "2026-11-22",
+    "mergedAt": "2026-11-22",
+    "author": "ilyas-mallah"
+  },
+  {
+    "repo": "sgl-project/sglang",
+    "number": 52063,
+    "title": "[Perf] [NVIDIA] moe: Use BLOCK_SIZE_K 64 in the default unquantized fused MoE tile on sm120",
+    "url": "https://github.com/sgl-project/sglang/pull/52063",
+    "state": "open",
+    "createdAt": "2026-11-21",
+    "mergedAt": null,
+    "author": "ilyas-mallah"
+  },
+  {
+    "repo": "mruby/mruby",
+    "number": 7854,
+    "title": "mruby-time: return the UTC offset with its sign, east positive",
+    "url": "https://github.com/mruby/mruby/pull/7854",
+    "state": "merged",
+    "createdAt": "2026-11-20",
+    "mergedAt": "2026-11-20",
     "author": "ilyas-mallah"
   },
   {
@@ -48,6 +468,16 @@
     "createdAt": "2026-10-23",
     "mergedAt": "2026-11-19",
     "author": "5270509"
+  },
+  {
+    "repo": "trifectatechfoundation/libzstd-rs-sys",
+    "number": 541,
+    "title": "`ZSTD_decompressBound`: fix the overflow abort in debug builds",
+    "url": "https://github.com/trifectatechfoundation/libzstd-rs-sys/pull/541",
+    "state": "open",
+    "createdAt": "2026-11-18",
+    "mergedAt": null,
+    "author": "ilyas-mallah"
   },
   {
     "repo": "webm/libwebp",
@@ -280,16 +710,6 @@
     "author": "ilyas-mallah"
   },
   {
-    "repo": "luau-lang/luau",
-    "number": 3097,
-    "title": "Fix native guard exits reading a number register as nil after a libm call",
-    "url": "https://github.com/luau-lang/luau/pull/3097",
-    "state": "open",
-    "createdAt": "2026-10-31",
-    "mergedAt": null,
-    "author": "ilyas-mallah"
-  },
-  {
     "repo": "gfx-rs/wgpu",
     "number": 10704,
     "title": "[naga glsl-out] Cast u32 image levels and sample indices to int in bounds checks",
@@ -330,16 +750,6 @@
     "author": "ilyas-mallah"
   },
   {
-    "repo": "onnx/onnx",
-    "number": 8663,
-    "title": "fix(shape_inference): bound allocations sized by model values",
-    "url": "https://github.com/onnx/onnx/pull/8663",
-    "state": "open",
-    "createdAt": "2026-10-25",
-    "mergedAt": null,
-    "author": "ilyas-mallah"
-  },
-  {
     "repo": "bytecodealliance/wasmtime",
     "number": 14788,
     "title": "cranelift-jit: assert that relocations stay within their definition",
@@ -347,16 +757,6 @@
     "state": "merged",
     "createdAt": "2026-10-16",
     "mergedAt": "2026-10-24",
-    "author": "ilyas-mallah"
-  },
-  {
-    "repo": "llvm/llvm-project",
-    "number": 234871,
-    "title": "[X86] Expand VASTART_SAVE_XMM_REGS outside the entry block",
-    "url": "https://github.com/llvm/llvm-project/pull/234871",
-    "state": "open",
-    "createdAt": "2026-10-23",
-    "mergedAt": null,
     "author": "ilyas-mallah"
   },
   {
@@ -430,16 +830,6 @@
     "author": "ilyas-mallah"
   },
   {
-    "repo": "WebAssembly/wabt",
-    "number": 2898,
-    "title": "[interp] Fix tail calls to host functions that trap or return to the host",
-    "url": "https://github.com/WebAssembly/wabt/pull/2898",
-    "state": "open",
-    "createdAt": "2026-10-22",
-    "mergedAt": null,
-    "author": "ilyas-mallah"
-  },
-  {
     "repo": "axboe/liburing",
     "number": 1659,
     "title": "[GIT PULL] man: fix four small errors in man pages",
@@ -500,16 +890,6 @@
     "author": "ilyas-mallah"
   },
   {
-    "repo": "google/nsjail",
-    "number": 367,
-    "title": "cgroup: cap RAM when only cgroup_mem_memsw_max is set",
-    "url": "https://github.com/google/nsjail/pull/367",
-    "state": "open",
-    "createdAt": "2026-10-21",
-    "mergedAt": null,
-    "author": "ilyas-mallah"
-  },
-  {
     "repo": "bytecodealliance/wasmtime",
     "number": 14883,
     "title": "Cranelift: fail cleanly on fpromote/fdemote with f16 or f128 types",
@@ -537,16 +917,6 @@
     "state": "merged",
     "createdAt": "2026-10-20",
     "mergedAt": "2026-10-20",
-    "author": "ilyas-mallah"
-  },
-  {
-    "repo": "wasm-micro-runtime/wasm-micro-runtime",
-    "number": 5172,
-    "title": "fix(sock_addr_resolve): allow addr_info_size of 0",
-    "url": "https://github.com/wasm-micro-runtime/wasm-micro-runtime/pull/5172",
-    "state": "open",
-    "createdAt": "2026-10-20",
-    "mergedAt": null,
     "author": "ilyas-mallah"
   },
   {
@@ -650,40 +1020,10 @@
     "author": "ilyas-mallah"
   },
   {
-    "repo": "meta/zstd",
-    "number": 4834,
-    "title": "decompress: return the skippable header size from ZSTD_frameHeaderSize()",
-    "url": "https://github.com/meta/zstd/pull/4834",
-    "state": "open",
-    "createdAt": "2026-10-09",
-    "mergedAt": null,
-    "author": "ilyas-mallah"
-  },
-  {
-    "repo": "meta/zstd",
-    "number": 4832,
-    "title": "fuzz: check ZSTD_decompressBound() against declared sizes",
-    "url": "https://github.com/meta/zstd/pull/4832",
-    "state": "open",
-    "createdAt": "2026-10-09",
-    "mergedAt": null,
-    "author": "ilyas-mallah"
-  },
-  {
     "repo": "vllm-project/vllm",
     "number": 60481,
     "title": "[Compile] Defunctionalize rms_norm_per_block_quant",
     "url": "https://github.com/vllm-project/vllm/pull/60481",
-    "state": "open",
-    "createdAt": "2026-10-07",
-    "mergedAt": null,
-    "author": "ilyas-mallah"
-  },
-  {
-    "repo": "vllm-project/vllm",
-    "number": 60464,
-    "title": "[Perf] Pick the SM90 block-FP8 CUTLASS kernel by M size, not M % 4",
-    "url": "https://github.com/vllm-project/vllm/pull/60464",
     "state": "open",
     "createdAt": "2026-10-07",
     "mergedAt": null,

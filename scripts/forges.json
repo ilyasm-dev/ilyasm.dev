@@ -1,0 +1,9 @@
+{
+ "forgejo": {
+  "code.ffmpeg.org": {
+   "api": "https://code.ffmpeg.org/api/v1",
+   "logins": ["ilyas-mallah"],
+   "repos": ["FFmpeg/FFmpeg"]
+  }
+ }
+}

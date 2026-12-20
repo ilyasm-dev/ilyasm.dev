@@ -1,4 +1,5 @@
-// Writes data/prs.json: GitHub pull requests, GitLab merge requests and Gerrit changes. Merged means merged into the
+// Writes data/prs.json: GitHub pull requests, GitLab merge requests, Gerrit changes and the pull requests of the Forgejo or
+// Gitea hosts in scripts/forges.json (one entry per host: api, logins, repos). Merged means merged into the
 // repo's default branch, or landed there by a bot (Copybara). A host that can't be read keeps its snapshot entries and
 // says so as a workflow warning.
 import { readFile, writeFile, mkdir } from "node:fs/promises";
@@ -10,7 +11,9 @@ const GITLAB_LOGINS = ["ilyas-mallah"];
 const GERRIT_HOST = "chromium-review.googlesource.com";
 const GERRIT_ACCOUNTS = [5270509]; // account numbers on that host
 const EXCLUDED_OWNERS = new Set(["ilyas-mallah", "ilyasm-dev", "green-real"]);
-const OUT = resolve(dirname(fileURLToPath(import.meta.url)), "..", "data", "prs.json");
+const HERE = dirname(fileURLToPath(import.meta.url));
+const OUT = resolve(HERE, "..", "data", "prs.json");
+const FORGEJO = JSON.parse(await readFile(resolve(HERE, "forges.json"), "utf8")).forgejo;
 
 const USER_AGENT = "ilyasm-dev-build";
 const HEADERS = { Accept: "application/vnd.github+json", "User-Agent": USER_AGENT };
@@ -280,7 +283,46 @@ async function gerritChanges() {
   return prs;
 }
 
-const SOURCES = { "github.com": githubPrs, "gitlab.com": gitlabPrs, [GERRIT_HOST]: gerritChanges };
+// Forgejo and Gitea answer the same API. The pull list of a repo filters by poster, so the repos to look in are listed per
+// host. The same rules again: closed without a merge dropped, merged into the default branch.
+async function forgejoPrs(host) {
+  const { api, logins, repos } = FORGEJO[host];
+  const out = [];
+  for (const repo of repos) {
+    for (const login of logins) {
+      for (let page = 1; page <= 10; page++) {
+        const url = `${api}/repos/${repo}/pulls?state=all&poster=${encodeURIComponent(login)}&limit=50&page=${page}`;
+        const res = await fetch(url, { headers: { Accept: "application/json", "User-Agent": USER_AGENT }, signal: AbortSignal.timeout(20000) });
+        if (res.status === 400) break; // Forgejo answers 400 "user does not exist" for a poster it does not know
+        if (!res.ok) throw new HttpError(url, res.status);
+        const body = await res.json();
+        for (const p of body) {
+          if (p.state !== "open" && !p.merged) continue;
+          if (p.merged && p.base.ref !== p.base.repo.default_branch) continue;
+          out.push({
+            repo,
+            number: p.number,
+            title: p.title,
+            url: p.html_url,
+            state: p.merged ? "merged" : "open",
+            createdAt: p.created_at.slice(0, 10),
+            mergedAt: p.merged ? p.merged_at.slice(0, 10) : null,
+            author: login,
+          });
+        }
+        if (body.length < 50) break;
+      }
+    }
+  }
+  return out;
+}
+
+const SOURCES = {
+  "github.com": githubPrs,
+  "gitlab.com": gitlabPrs,
+  [GERRIT_HOST]: gerritChanges,
+  ...Object.fromEntries(Object.keys(FORGEJO).map((host) => [host, () => forgejoPrs(host)])),
+};
 
 async function readSnapshot() {
   try {

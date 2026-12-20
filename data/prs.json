@@ -1,11 +1,221 @@
 [
   {
-    "repo": "vllm-project/vllm",
-    "number": 75102,
-    "title": "[Bugfix][Frontend] Report raw token bytes in Python frontend logprobs",
-    "url": "https://github.com/vllm-project/vllm/pull/75102",
+    "repo": "chromium/src",
+    "number": 9021542,
+    "title": "[gpu] Write GLES2 program metadata through bounded spans",
+    "url": "https://chromium-review.googlesource.com/c/chromium/src/+/9021542",
     "state": "open",
-    "createdAt": "2026-12-17",
+    "createdAt": "2026-12-20",
+    "mergedAt": null,
+    "author": "5270509"
+  },
+  {
+    "repo": "chromium/src",
+    "number": 9021225,
+    "title": "[gpu] Bound async pixel readback copies",
+    "url": "https://chromium-review.googlesource.com/c/chromium/src/+/9021225",
+    "state": "open",
+    "createdAt": "2026-12-20",
+    "mergedAt": null,
+    "author": "5270509"
+  },
+  {
+    "repo": "chromium/src",
+    "number": 9021203,
+    "title": "[gpu] Pass a shared-memory span to the raster transfer cache",
+    "url": "https://chromium-review.googlesource.com/c/chromium/src/+/9021203",
+    "state": "open",
+    "createdAt": "2026-12-20",
+    "mergedAt": null,
+    "author": "5270509"
+  },
+  {
+    "repo": "chromium/src",
+    "number": 9016246,
+    "title": "[gpu] Scan GLES2 extension names using string views",
+    "url": "https://chromium-review.googlesource.com/c/chromium/src/+/9016246",
+    "state": "open",
+    "createdAt": "2026-12-20",
+    "mergedAt": null,
+    "author": "5270509"
+  },
+  {
+    "repo": "chromium/src",
+    "number": 9013613,
+    "title": "[gpu] Build renderbuffer signatures without raw memory writes",
+    "url": "https://chromium-review.googlesource.com/c/chromium/src/+/9013613",
+    "state": "open",
+    "createdAt": "2026-12-20",
+    "mergedAt": null,
+    "author": "5270509"
+  },
+  {
+    "repo": "llvm/llvm-project",
+    "number": 254519,
+    "title": "[sanitizer_common] Treat a blank CRLF line as blank in suppressions files",
+    "url": "https://github.com/llvm/llvm-project/pull/254519",
+    "state": "open",
+    "createdAt": "2026-12-20",
+    "mergedAt": null,
+    "author": "ilyas-mallah"
+  },
+  {
+    "repo": "llvm/llvm-project",
+    "number": 254518,
+    "title": "[X86] Don't shrink wrap functions that reserve a tail call argument area",
+    "url": "https://github.com/llvm/llvm-project/pull/254518",
+    "state": "open",
+    "createdAt": "2026-12-20",
+    "mergedAt": null,
+    "author": "ilyas-mallah"
+  },
+  {
+    "repo": "protocolbuffers/protobuf",
+    "number": 32330,
+    "title": "Skip the zero-length memcpy in CodedInputStream::ReadString",
+    "url": "https://github.com/protocolbuffers/protobuf/pull/32330",
+    "state": "open",
+    "createdAt": "2026-12-20",
+    "mergedAt": null,
+    "author": "ilyas-mallah"
+  },
+  {
+    "repo": "FFmpeg/FFmpeg",
+    "number": 27034,
+    "title": "avformat/scd: check the header reads and keep the track offset in 64 bits",
+    "url": "https://code.ffmpeg.org/FFmpeg/FFmpeg/pulls/27034",
+    "state": "open",
+    "createdAt": "2026-12-20",
+    "mergedAt": null,
+    "author": "ilyas-mallah"
+  },
+  {
+    "repo": "chromium/src",
+    "number": 9013676,
+    "title": "[net] Remove UNSAFE_TODO from IsLoopbackOrUnspecifiedAddress",
+    "url": "https://chromium-review.googlesource.com/c/chromium/src/+/9013676",
+    "state": "open",
+    "createdAt": "2026-12-19",
+    "mergedAt": null,
+    "author": "5270509"
+  },
+  {
+    "repo": "envoyproxy/envoy",
+    "number": 50325,
+    "title": "buffer: use bounded views for internal data access",
+    "url": "https://github.com/envoyproxy/envoy/pull/50325",
+    "state": "open",
+    "createdAt": "2026-12-19",
+    "mergedAt": null,
+    "author": "ilyas-mallah"
+  },
+  {
+    "repo": "grpc/grpc",
+    "number": 44309,
+    "title": "[chttp2] Bound slice buffer copies by destination spans",
+    "url": "https://github.com/grpc/grpc/pull/44309",
+    "state": "open",
+    "createdAt": "2026-12-19",
+    "mergedAt": null,
+    "author": "ilyas-mallah"
+  },
+  {
+    "repo": "openssl/openssl",
+    "number": 34577,
+    "title": "Parse TLS-format certificate timestamps with PACKET",
+    "url": "https://github.com/openssl/openssl/pull/34577",
+    "state": "open",
+    "createdAt": "2026-12-19",
+    "mergedAt": null,
+    "author": "ilyas-mallah"
+  },
+  {
+    "repo": "unicode-org/icu",
+    "number": 4441,
+    "title": "ICU-23543 Keep buffer bounds in charset detection",
+    "url": "https://github.com/unicode-org/icu/pull/4441",
+    "state": "open",
+    "createdAt": "2026-12-19",
+    "mergedAt": null,
+    "author": "ilyas-mallah"
+  },
+  {
+    "repo": "pnggroup/libpng",
+    "number": 1038,
+    "title": "Share fixed PNG chunk layouts across read and write paths",
+    "url": "https://github.com/pnggroup/libpng/pull/1038",
+    "state": "open",
+    "createdAt": "2026-12-19",
+    "mergedAt": null,
+    "author": "ilyas-mallah"
+  },
+  {
+    "repo": "nih-at/libzip",
+    "number": 734,
+    "title": "Don't open entries with the strong encryption flag set",
+    "url": "https://github.com/nih-at/libzip/pull/734",
+    "state": "open",
+    "createdAt": "2026-12-19",
+    "mergedAt": null,
+    "author": "ilyas-mallah"
+  },
+  {
+    "repo": "nih-at/libzip",
+    "number": 733,
+    "title": "Fail zip_close() when the source of an entry being encrypted has a read error",
+    "url": "https://github.com/nih-at/libzip/pull/733",
+    "state": "merged",
+    "createdAt": "2026-12-19",
+    "mergedAt": "2026-12-19",
+    "author": "ilyas-mallah"
+  },
+  {
+    "repo": "chromium/src",
+    "number": 9016573,
+    "title": "[net] Remove UNSAFE_TODO from NsecRecordRdata::Create",
+    "url": "https://chromium-review.googlesource.com/c/chromium/src/+/9016573",
+    "state": "open",
+    "createdAt": "2026-12-18",
+    "mergedAt": null,
+    "author": "5270509"
+  },
+  {
+    "repo": "chromium/src",
+    "number": 9014913,
+    "title": "[net] Remove UNSAFE_TODO from HaveOnlyLoopbackAddresses",
+    "url": "https://chromium-review.googlesource.com/c/chromium/src/+/9014913",
+    "state": "open",
+    "createdAt": "2026-12-18",
+    "mergedAt": null,
+    "author": "5270509"
+  },
+  {
+    "repo": "chromium/src",
+    "number": 9014833,
+    "title": "[net] Remove UNSAFE_TODO from AddressInfo::IsAllLocalhostOfOneFamily",
+    "url": "https://chromium-review.googlesource.com/c/chromium/src/+/9014833",
+    "state": "open",
+    "createdAt": "2026-12-18",
+    "mergedAt": null,
+    "author": "5270509"
+  },
+  {
+    "repo": "chromium/src",
+    "number": 9013937,
+    "title": "[net] Remove UNSAFE_TODO from ScopedResState",
+    "url": "https://chromium-review.googlesource.com/c/chromium/src/+/9013937",
+    "state": "open",
+    "createdAt": "2026-12-18",
+    "mergedAt": null,
+    "author": "5270509"
+  },
+  {
+    "repo": "llvm/llvm-project",
+    "number": 254169,
+    "title": "[X86] Probe the unreserved call frame with -fstack-clash-protection",
+    "url": "https://github.com/llvm/llvm-project/pull/254169",
+    "state": "open",
+    "createdAt": "2026-12-18",
     "mergedAt": null,
     "author": "ilyas-mallah"
   },
@@ -14,6 +224,76 @@
     "number": 15714,
     "title": "Cranelift: fail cleanly on functions too large for Windows Arm64 unwind info",
     "url": "https://github.com/bytecodealliance/wasmtime/pull/15714",
+    "state": "merged",
+    "createdAt": "2026-12-17",
+    "mergedAt": "2026-12-18",
+    "author": "ilyas-mallah"
+  },
+  {
+    "repo": "strukturag/libheif",
+    "number": 1999,
+    "title": "Check plane allocations and bound TIFF buffer sizes in the heifio loaders",
+    "url": "https://github.com/strukturag/libheif/pull/1999",
+    "state": "open",
+    "createdAt": "2026-12-18",
+    "mergedAt": null,
+    "author": "ilyas-mallah"
+  },
+  {
+    "repo": "luau-lang/lute",
+    "number": 1453,
+    "title": "Fixes @std/json decoding \\u0001 as a backslash and \\u005cn as a newline",
+    "url": "https://github.com/luau-lang/lute/pull/1453",
+    "state": "merged",
+    "createdAt": "2026-11-26",
+    "mergedAt": "2026-12-18",
+    "author": "ilyas-mallah"
+  },
+  {
+    "repo": "apache/httpd",
+    "number": 1277,
+    "title": "mod_proxy_ftp: Fix a one-byte over-read of a PASV reply without a space",
+    "url": "https://github.com/apache/httpd/pull/1277",
+    "state": "open",
+    "createdAt": "2026-12-18",
+    "mergedAt": null,
+    "author": "ilyas-mallah"
+  },
+  {
+    "repo": "nih-at/libzip",
+    "number": 730,
+    "title": "Ignore Zip64 locator signature when there is no Zip64 record",
+    "url": "https://github.com/nih-at/libzip/pull/730",
+    "state": "open",
+    "createdAt": "2026-12-18",
+    "mergedAt": null,
+    "author": "ilyas-mallah"
+  },
+  {
+    "repo": "trifectatechfoundation/libzstd-rs-sys",
+    "number": 541,
+    "title": "`ZSTD_decompressBound`: fix the overflow abort in debug builds",
+    "url": "https://github.com/trifectatechfoundation/libzstd-rs-sys/pull/541",
+    "state": "merged",
+    "createdAt": "2026-11-18",
+    "mergedAt": "2026-12-18",
+    "author": "ilyas-mallah"
+  },
+  {
+    "repo": "google/nsjail",
+    "number": 474,
+    "title": "nstun: fix empty datagram flush in the SOCKS5 UDP queue",
+    "url": "https://github.com/google/nsjail/pull/474",
+    "state": "open",
+    "createdAt": "2026-12-18",
+    "mergedAt": null,
+    "author": "ilyas-mallah"
+  },
+  {
+    "repo": "vllm-project/vllm",
+    "number": 75102,
+    "title": "[Bugfix][Frontend] Report raw token bytes in Python frontend logprobs",
+    "url": "https://github.com/vllm-project/vllm/pull/75102",
     "state": "open",
     "createdAt": "2026-12-17",
     "mergedAt": null,
@@ -34,9 +314,9 @@
     "number": 8067,
     "title": "mruby-io: stop gets(limit) at a newline",
     "url": "https://github.com/mruby/mruby/pull/8067",
-    "state": "open",
+    "state": "merged",
     "createdAt": "2026-12-17",
-    "mergedAt": null,
+    "mergedAt": "2026-12-17",
     "author": "ilyas-mallah"
   },
   {
@@ -330,16 +610,6 @@
     "author": "ilyas-mallah"
   },
   {
-    "repo": "luau-lang/lute",
-    "number": 1453,
-    "title": "Fixes @std/json decoding \\u0001 as a backslash and \\u005cn as a newline",
-    "url": "https://github.com/luau-lang/lute/pull/1453",
-    "state": "open",
-    "createdAt": "2026-11-26",
-    "mergedAt": null,
-    "author": "ilyas-mallah"
-  },
-  {
     "repo": "bytecodealliance/wasmtime",
     "number": 15344,
     "title": "Cranelift: add an option to keep constant pools out of executable pages",
@@ -468,16 +738,6 @@
     "createdAt": "2026-10-23",
     "mergedAt": "2026-11-19",
     "author": "5270509"
-  },
-  {
-    "repo": "trifectatechfoundation/libzstd-rs-sys",
-    "number": 541,
-    "title": "`ZSTD_decompressBound`: fix the overflow abort in debug builds",
-    "url": "https://github.com/trifectatechfoundation/libzstd-rs-sys/pull/541",
-    "state": "open",
-    "createdAt": "2026-11-18",
-    "mergedAt": null,
-    "author": "ilyas-mallah"
   },
   {
     "repo": "webm/libwebp",

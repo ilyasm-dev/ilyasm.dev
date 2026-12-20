@@ -1,6 +1,26 @@
 [
   {
     "repo": "chromium/src",
+    "number": 9022211,
+    "title": "[ozone/wayland] Store viewport destinations in a fixed-size array",
+    "url": "https://chromium-review.googlesource.com/c/chromium/src/+/9022211",
+    "state": "open",
+    "createdAt": "2026-12-20",
+    "mergedAt": null,
+    "author": "5270509"
+  },
+  {
+    "repo": "chromium/src",
+    "number": 9022210,
+    "title": "[ozone/wayland] Use a string view for registry interface names",
+    "url": "https://chromium-review.googlesource.com/c/chromium/src/+/9022210",
+    "state": "open",
+    "createdAt": "2026-12-20",
+    "mergedAt": null,
+    "author": "5270509"
+  },
+  {
+    "repo": "chromium/src",
     "number": 9022189,
     "title": "[segmentation] Bound discrete mapping entries at the call site",
     "url": "https://chromium-review.googlesource.com/c/chromium/src/+/9022189",
@@ -374,9 +394,9 @@
     "number": 0,
     "title": "fbdev: Replace strcpy() in OMAP, PVR2 and I2C setup",
     "url": "https://lore.kernel.org/r/20261220104115.7415-1-github@ilyasm.dev/",
-    "state": "open",
+    "state": "merged",
     "createdAt": "2026-12-20",
-    "mergedAt": null,
+    "mergedAt": "2026-12-20",
     "author": "ilyas-mallah"
   },
   {

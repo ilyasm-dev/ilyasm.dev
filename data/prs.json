@@ -1,6 +1,76 @@
 [
   {
     "repo": "chromium/src",
+    "number": 9022189,
+    "title": "[segmentation] Bound discrete mapping entries at the call site",
+    "url": "https://chromium-review.googlesource.com/c/chromium/src/+/9022189",
+    "state": "open",
+    "createdAt": "2026-12-20",
+    "mergedAt": null,
+    "author": "5270509"
+  },
+  {
+    "repo": "chromium/src",
+    "number": 9022149,
+    "title": "[base] Compare memory dump size names as string views",
+    "url": "https://chromium-review.googlesource.com/c/chromium/src/+/9022149",
+    "state": "open",
+    "createdAt": "2026-12-20",
+    "mergedAt": null,
+    "author": "5270509"
+  },
+  {
+    "repo": "chromium/src",
+    "number": 9021929,
+    "title": "[base] Keep string view bounds in UTF-16 character iteration",
+    "url": "https://chromium-review.googlesource.com/c/chromium/src/+/9021929",
+    "state": "open",
+    "createdAt": "2026-12-20",
+    "mergedAt": null,
+    "author": "5270509"
+  },
+  {
+    "repo": "chromium/src",
+    "number": 9021829,
+    "title": "[base] Pass bounded input to native multibyte conversion",
+    "url": "https://chromium-review.googlesource.com/c/chromium/src/+/9021829",
+    "state": "open",
+    "createdAt": "2026-12-20",
+    "mergedAt": null,
+    "author": "5270509"
+  },
+  {
+    "repo": "chromium/src",
+    "number": 9021710,
+    "title": "[base] Bound in-place string replacement copies",
+    "url": "https://chromium-review.googlesource.com/c/chromium/src/+/9021710",
+    "state": "open",
+    "createdAt": "2026-12-20",
+    "mergedAt": null,
+    "author": "5270509"
+  },
+  {
+    "repo": "chromium/src",
+    "number": 9021709,
+    "title": "[gpu] Read cached program metadata through byte spans",
+    "url": "https://chromium-review.googlesource.com/c/chromium/src/+/9021709",
+    "state": "open",
+    "createdAt": "2026-12-20",
+    "mergedAt": null,
+    "author": "5270509"
+  },
+  {
+    "repo": "chromium/src",
+    "number": 9021629,
+    "title": "[gpu] Read vertex indices from bounded shadow buffer ranges",
+    "url": "https://chromium-review.googlesource.com/c/chromium/src/+/9021629",
+    "state": "open",
+    "createdAt": "2026-12-20",
+    "mergedAt": null,
+    "author": "5270509"
+  },
+  {
+    "repo": "chromium/src",
     "number": 9021542,
     "title": "[gpu] Write GLES2 program metadata through bounded spans",
     "url": "https://chromium-review.googlesource.com/c/chromium/src/+/9021542",
@@ -31,6 +101,56 @@
   },
   {
     "repo": "chromium/src",
+    "number": 9017784,
+    "title": "[base] Bound sequence manager crash-key formatting",
+    "url": "https://chromium-review.googlesource.com/c/chromium/src/+/9017784",
+    "state": "open",
+    "createdAt": "2026-12-20",
+    "mergedAt": null,
+    "author": "5270509"
+  },
+  {
+    "repo": "chromium/src",
+    "number": 9017783,
+    "title": "[gpu] Initialize texture signature padding through a byte span",
+    "url": "https://chromium-review.googlesource.com/c/chromium/src/+/9017783",
+    "state": "open",
+    "createdAt": "2026-12-20",
+    "mergedAt": null,
+    "author": "5270509"
+  },
+  {
+    "repo": "chromium/src",
+    "number": 9017167,
+    "title": "[gpu] Keep pixel transfer buffer bounds through client uploads",
+    "url": "https://chromium-review.googlesource.com/c/chromium/src/+/9017167",
+    "state": "open",
+    "createdAt": "2026-12-20",
+    "mergedAt": null,
+    "author": "5270509"
+  },
+  {
+    "repo": "chromium/src",
+    "number": 9016967,
+    "title": "[gpu] Serialize async GLES2 program replies into bounded spans",
+    "url": "https://chromium-review.googlesource.com/c/chromium/src/+/9016967",
+    "state": "open",
+    "createdAt": "2026-12-20",
+    "mergedAt": null,
+    "author": "5270509"
+  },
+  {
+    "repo": "chromium/src",
+    "number": 9016966,
+    "title": "[gpu] Use spans for raster pixel uploads",
+    "url": "https://chromium-review.googlesource.com/c/chromium/src/+/9016966",
+    "state": "open",
+    "createdAt": "2026-12-20",
+    "mergedAt": null,
+    "author": "5270509"
+  },
+  {
+    "repo": "chromium/src",
     "number": 9016246,
     "title": "[gpu] Scan GLES2 extension names using string views",
     "url": "https://chromium-review.googlesource.com/c/chromium/src/+/9016246",
@@ -41,9 +161,169 @@
   },
   {
     "repo": "chromium/src",
+    "number": 9015974,
+    "title": "[wtf] Make Vector::EraseAt length check overflow-proof",
+    "url": "https://chromium-review.googlesource.com/c/chromium/src/+/9015974",
+    "state": "open",
+    "createdAt": "2026-12-20",
+    "mergedAt": null,
+    "author": "5270509"
+  },
+  {
+    "repo": "chromium/src",
+    "number": 9015265,
+    "title": "[base] Keep LowerBound within the UTF-16 view",
+    "url": "https://chromium-review.googlesource.com/c/chromium/src/+/9015265",
+    "state": "open",
+    "createdAt": "2026-12-20",
+    "mergedAt": null,
+    "author": "5270509"
+  },
+  {
+    "repo": "chromium/src",
+    "number": 9014874,
+    "title": "[gpu] Iterate over a span when clearing deleted buffer bindings",
+    "url": "https://chromium-review.googlesource.com/c/chromium/src/+/9014874",
+    "state": "open",
+    "createdAt": "2026-12-20",
+    "mergedAt": null,
+    "author": "5270509"
+  },
+  {
+    "repo": "chromium/src",
+    "number": 9014873,
+    "title": "[gpu] Bound uniform-block name writes with a span",
+    "url": "https://chromium-review.googlesource.com/c/chromium/src/+/9014873",
+    "state": "open",
+    "createdAt": "2026-12-20",
+    "mergedAt": null,
+    "author": "5270509"
+  },
+  {
+    "repo": "chromium/src",
+    "number": 9014616,
+    "title": "[base] Value-initialize file enumeration metadata",
+    "url": "https://chromium-review.googlesource.com/c/chromium/src/+/9014616",
+    "state": "open",
+    "createdAt": "2026-12-20",
+    "mergedAt": null,
+    "author": "5270509"
+  },
+  {
+    "repo": "chromium/src",
+    "number": 9014615,
+    "title": "[base] Bound appended Unicode code units by their output strings",
+    "url": "https://chromium-review.googlesource.com/c/chromium/src/+/9014615",
+    "state": "open",
+    "createdAt": "2026-12-20",
+    "mergedAt": null,
+    "author": "5270509"
+  },
+  {
+    "repo": "chromium/src",
+    "number": 9014614,
+    "title": "[blink] Flip the last row in FlipSkPixmapInPlace",
+    "url": "https://chromium-review.googlesource.com/c/chromium/src/+/9014614",
+    "state": "open",
+    "createdAt": "2026-12-20",
+    "mergedAt": null,
+    "author": "5270509"
+  },
+  {
+    "repo": "chromium/src",
+    "number": 9014613,
+    "title": "[gpu] Pass spans to cached uniform queries",
+    "url": "https://chromium-review.googlesource.com/c/chromium/src/+/9014613",
+    "state": "open",
+    "createdAt": "2026-12-20",
+    "mergedAt": null,
+    "author": "5270509"
+  },
+  {
+    "repo": "chromium/src",
+    "number": 9014012,
+    "title": "[base] Parse wide printf formats through a string view",
+    "url": "https://chromium-review.googlesource.com/c/chromium/src/+/9014012",
+    "state": "open",
+    "createdAt": "2026-12-20",
+    "mergedAt": null,
+    "author": "5270509"
+  },
+  {
+    "repo": "chromium/src",
+    "number": 9013939,
+    "title": "[base] Compare proc fd directory entries as string views",
+    "url": "https://chromium-review.googlesource.com/c/chromium/src/+/9013939",
+    "state": "open",
+    "createdAt": "2026-12-20",
+    "mergedAt": null,
+    "author": "5270509"
+  },
+  {
+    "repo": "chromium/src",
+    "number": 9013680,
+    "title": "[cc] Write paint op sizes through a byte span",
+    "url": "https://chromium-review.googlesource.com/c/chromium/src/+/9013680",
+    "state": "open",
+    "createdAt": "2026-12-20",
+    "mergedAt": null,
+    "author": "5270509"
+  },
+  {
+    "repo": "chromium/src",
+    "number": 9013679,
+    "title": "[segmentation] Bound UMA feature defaults and enum IDs",
+    "url": "https://chromium-review.googlesource.com/c/chromium/src/+/9013679",
+    "state": "open",
+    "createdAt": "2026-12-20",
+    "mergedAt": null,
+    "author": "5270509"
+  },
+  {
+    "repo": "chromium/src",
+    "number": 9013678,
+    "title": "[segmentation] Bound SQL event and metric filters",
+    "url": "https://chromium-review.googlesource.com/c/chromium/src/+/9013678",
+    "state": "open",
+    "createdAt": "2026-12-20",
+    "mergedAt": null,
+    "author": "5270509"
+  },
+  {
+    "repo": "chromium/src",
+    "number": 9013677,
+    "title": "[base] Copy trimmed strings from a bounded view",
+    "url": "https://chromium-review.googlesource.com/c/chromium/src/+/9013677",
+    "state": "open",
+    "createdAt": "2026-12-20",
+    "mergedAt": null,
+    "author": "5270509"
+  },
+  {
+    "repo": "chromium/src",
     "number": 9013613,
     "title": "[gpu] Build renderbuffer signatures without raw memory writes",
     "url": "https://chromium-review.googlesource.com/c/chromium/src/+/9013613",
+    "state": "open",
+    "createdAt": "2026-12-20",
+    "mergedAt": null,
+    "author": "5270509"
+  },
+  {
+    "repo": "chromium/src",
+    "number": 9012332,
+    "title": "[gfx] Bound Fontconfig fallback pattern iteration",
+    "url": "https://chromium-review.googlesource.com/c/chromium/src/+/9012332",
+    "state": "open",
+    "createdAt": "2026-12-20",
+    "mergedAt": null,
+    "author": "5270509"
+  },
+  {
+    "repo": "chromium/src",
+    "number": 9012331,
+    "title": "[base] Keep file path separator bounds in a span",
+    "url": "https://chromium-review.googlesource.com/c/chromium/src/+/9012331",
     "state": "open",
     "createdAt": "2026-12-20",
     "mergedAt": null,
@@ -84,6 +364,26 @@
     "number": 27034,
     "title": "avformat/scd: check the header reads and keep the track offset in 64 bits",
     "url": "https://code.ffmpeg.org/FFmpeg/FFmpeg/pulls/27034",
+    "state": "open",
+    "createdAt": "2026-12-20",
+    "mergedAt": null,
+    "author": "ilyas-mallah"
+  },
+  {
+    "repo": "torvalds/linux",
+    "number": 0,
+    "title": "fbdev: Replace strcpy() in OMAP, PVR2 and I2C setup",
+    "url": "https://lore.kernel.org/r/20261220104115.7415-1-github@ilyasm.dev/",
+    "state": "open",
+    "createdAt": "2026-12-20",
+    "mergedAt": null,
+    "author": "ilyas-mallah"
+  },
+  {
+    "repo": "sourceware/elfutils",
+    "number": 0,
+    "title": "Fix offset plus length checks that can wrap",
+    "url": "https://inbox.sourceware.org/elfutils-devel/179776734149.38540.14093752224358136556@ilyasm.dev/",
     "state": "open",
     "createdAt": "2026-12-20",
     "mergedAt": null,

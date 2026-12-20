@@ -1,7 +1,8 @@
-// Writes data/prs.json: GitHub pull requests, GitLab merge requests, Gerrit changes and the pull requests of the Forgejo or
-// Gitea hosts in scripts/forges.json (one entry per host: api, logins, repos). Merged means merged into the
-// repo's default branch, or landed there by a bot (Copybara). A host that can't be read keeps its snapshot entries and
-// says so as a workflow warning.
+// Writes data/prs.json: GitHub pull requests, GitLab merge requests, Gerrit changes, the pull requests of the Forgejo or
+// Gitea hosts in scripts/forges.json (one entry per host: api, logins, repos) and the patch series sent to a mailing list
+// (the "public-inbox" hosts there, one entry per series: repo, list, msgid, state, mergedAt). Merged means merged into the
+// repo's default branch, or landed there by a bot (Copybara). A list archive shows no merge state, so the series entry
+// carries it. A host that can't be read keeps its snapshot entries and says so as a workflow warning.
 import { readFile, writeFile, mkdir } from "node:fs/promises";
 import { dirname, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
@@ -13,7 +14,9 @@ const GERRIT_ACCOUNTS = [5270509]; // account numbers on that host
 const EXCLUDED_OWNERS = new Set(["ilyas-mallah", "ilyasm-dev", "green-real"]);
 const HERE = dirname(fileURLToPath(import.meta.url));
 const OUT = resolve(HERE, "..", "data", "prs.json");
-const FORGEJO = JSON.parse(await readFile(resolve(HERE, "forges.json"), "utf8")).forgejo;
+const FORGES = JSON.parse(await readFile(resolve(HERE, "forges.json"), "utf8"));
+const FORGEJO = FORGES.forgejo ?? {};
+const PUBLIC_INBOX = FORGES["public-inbox"] ?? {};
 
 const USER_AGENT = "ilyasm-dev-build";
 const HEADERS = { Accept: "application/vnd.github+json", "User-Agent": USER_AGENT };
@@ -317,11 +320,56 @@ async function forgejoPrs(host) {
   return out;
 }
 
+const xmlText = (s) =>
+  s.replace(/&lt;/g, "<").replace(/&gt;/g, ">").replace(/&quot;/g, '"').replace(/&#39;|&apos;/g, "'").replace(/&amp;/g, "&").trim().replace(/\s+/g, " ");
+
+// The messages of a public-inbox thread feed: title, time and link of each entry. The cover letter is the entry whose link
+// ends in the series' Message-ID, else the oldest one.
+function inboxMessages(atom) {
+  return [...atom.matchAll(/<entry>([\s\S]*?)<\/entry>/g)].map(([, body]) => ({
+    title: xmlText(body.match(/<title>([\s\S]*?)<\/title>/)?.[1] ?? ""),
+    updated: body.match(/<updated>([^<]+)<\/updated>/)?.[1] ?? "",
+    href: body.match(/<link\s+href="([^"]+)"/)?.[1] ?? "",
+  }));
+}
+
+// "[PATCH v2 0/5] Fix offset checks" is shown as "Fix offset checks".
+const seriesTitle = (subject) => subject.replace(/^(?:\s*(?:Re:|\[[^\]]*\]))+\s*/i, "");
+
+// A patch series is one entry of the snapshot-like list in forges.json. Its thread feed gives the title and the date it was
+// sent, the entry gives the state. A series whose feed can't be read keeps its snapshot entry, so an archive that is down or
+// blocks the build never empties the list, and the entry gets the state of the file.
+async function inboxPrs(host, snapshot) {
+  const { base = `https://${host}`, series = [] } = PUBLIC_INBOX[host];
+  const prs = [];
+  for (const s of series) {
+    if (!["open", "merged"].includes(s.state)) throw new Error(`${host} ${s.msgid}: state must be open or merged`);
+    const url = `${base.replace(/\/$/, "")}/${s.list}/${encodeURIComponent(s.msgid).replace(/%40/g, "@")}/`;
+    const kept = (snapshot ?? []).find((pr) => pr.url === url);
+    const state = { state: s.state, mergedAt: s.state === "merged" ? s.mergedAt : null };
+    const entry = (createdAt, title) => ({ repo: s.repo, number: 0, title, url, state: state.state, createdAt, mergedAt: state.mergedAt, author: "ilyas-mallah" });
+    try {
+      const res = await fetch(`${url}t.atom`, { headers: { Accept: "application/atom+xml", "User-Agent": USER_AGENT }, signal: AbortSignal.timeout(20000) });
+      if (!res.ok) throw new HttpError(`${url}t.atom`, res.status);
+      const messages = inboxMessages(await res.text());
+      if (messages.length === 0) throw new Error(`${url}t.atom: no messages`);
+      const cover = messages.find((m) => m.href.replace(/\/$/, "").endsWith(`/${s.msgid}`)) ?? messages.reduce((a, b) => (b.updated < a.updated ? b : a));
+      prs.push(entry(cover.updated.slice(0, 10), seriesTitle(cover.title)));
+    } catch (err) {
+      if (!kept) throw err;
+      console.warn(`::warning::fetch-prs: ${url} can't be read (${err.message}). Keeping its snapshot entry.`);
+      prs.push({ ...kept, ...state });
+    }
+  }
+  return prs;
+}
+
 const SOURCES = {
   "github.com": githubPrs,
   "gitlab.com": gitlabPrs,
   [GERRIT_HOST]: gerritChanges,
   ...Object.fromEntries(Object.keys(FORGEJO).map((host) => [host, () => forgejoPrs(host)])),
+  ...Object.fromEntries(Object.keys(PUBLIC_INBOX).map((host) => [host, (snapshot) => inboxPrs(host, snapshot)])),
 };
 
 async function readSnapshot() {
@@ -351,5 +399,5 @@ if (results.some((r) => r.fresh) && (snapshot || results.every((r) => r.fresh)))
   prs.sort((a, b) => (b.mergedAt ?? b.createdAt).localeCompare(a.mergedAt ?? a.createdAt) || b.number - a.number);
   await mkdir(dirname(OUT), { recursive: true });
   await writeFile(OUT, JSON.stringify(prs, null, 2) + "\n");
-  console.log(`fetch-prs: wrote ${prs.length} pull requests, merge requests and changes`);
+  console.log(`fetch-prs: wrote ${prs.length} pull requests, merge requests, changes and patch series`);
 }

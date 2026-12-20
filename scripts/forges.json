@@ -2,8 +2,34 @@
  "forgejo": {
   "code.ffmpeg.org": {
    "api": "https://code.ffmpeg.org/api/v1",
-   "logins": ["ilyas-mallah"],
-   "repos": ["FFmpeg/FFmpeg"]
+   "logins": [
+    "ilyas-mallah"
+   ],
+   "repos": [
+    "FFmpeg/FFmpeg"
+   ]
+  }
+ },
+ "public-inbox": {
+  "lore.kernel.org": {
+   "series": [
+    {
+     "repo": "torvalds/linux",
+     "list": "r",
+     "msgid": "20261220104115.7415-1-github@ilyasm.dev",
+     "state": "open"
+    }
+   ]
+  },
+  "inbox.sourceware.org": {
+   "series": [
+    {
+     "repo": "sourceware/elfutils",
+     "list": "elfutils-devel",
+     "msgid": "179776734149.38540.14093752224358136556@ilyasm.dev",
+     "state": "open"
+    }
+   ]
   }
  }
 }

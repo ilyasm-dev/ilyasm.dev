@@ -133,7 +133,7 @@ export const en: Copy = {
       {
         title: "AI models that run slower than the hardware allows",
         line: "I profile inference engines such as llama.cpp and vLLM down to the GPU kernels, and fix the bottleneck.",
-        proof: "Up to 2.1x faster decoding at 32k context in llama.cpp on an RTX 5090 with a q4_0 cache and CUDA 12.8 (fix in review).",
+        proof: "Up to 2.1x faster decoding at 32k context in llama.cpp on an RTX 5090 with a q4_0 cache and CUDA 12.8 (fix closed, not merged).",
       },
       {
         title: "Backends and databases that don't keep up",

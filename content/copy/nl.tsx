@@ -141,7 +141,7 @@ export const nl: Copy = {
       {
         title: "AI-modellen die trager draaien dan de hardware toelaat",
         line: "Ik profileer inference-engines zoals llama.cpp en vLLM tot op de GPU-kernels, en los het knelpunt op.",
-        proof: "Tot 2,1x sneller decoderen bij 32k context in llama.cpp op een RTX 5090, met een q4_0-cache en CUDA 12.8 (fix in review).",
+        proof: "Tot 2,1x sneller decoderen bij 32k context in llama.cpp op een RTX 5090, met een q4_0-cache en CUDA 12.8 (fix gesloten, niet gemerged).",
       },
       {
         title: "Backends en databases die het niet bijbenen",

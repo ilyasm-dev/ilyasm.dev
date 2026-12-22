@@ -62,6 +62,32 @@ export default function Cv() {
           </p>
         </header>
 
+        <section className="cv-part" aria-labelledby="cv-competition">
+          <h2 className="cv-h" id="cv-competition">
+            Competition
+          </h2>
+          <ul className="cv-list">
+            <li>
+              <p className="cv-entry">
+                <span>
+                  <strong>Halo</strong>, White Circle&apos;s model training competition
+                </span>
+                <span className="cv-when">Team lead of four, December 2026</span>
+              </p>
+              <ul>
+                <li>
+                  I led a team of four to 2nd in the gpt-oss optimization track, 2nd in the Nemotron optimization track and 3rd in the Mistral
+                  optimization track. The whole competition had 1,011 teams.
+                </li>
+                <li>
+                  <Ext href="https://optimizing-halo.lovable.app">The write-ups</Ext> and{" "}
+                  <Ext href="https://github.com/ilyas-mallah/halo">the code</Ext> are public.
+                </li>
+              </ul>
+            </li>
+          </ul>
+        </section>
+
         <section className="cv-part" aria-labelledby="cv-experience">
           <h2 className="cv-h" id="cv-experience">
             Experience

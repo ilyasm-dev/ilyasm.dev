@@ -116,6 +116,18 @@ export const en: Copy = {
         <Ext href="https://github.com/bytecodealliance/wasmtime/security/advisories/GHSA-mghf-wjfp-p5xm">security advisory</Ext>.
       </>
     ),
+    halo: {
+      title: "White Circle's Halo competition",
+      team: "December 2026",
+      places: [
+        { rank: "2nd", track: "gpt-oss optimization track" },
+        { rank: "2nd", track: "Nemotron optimization track" },
+        { rank: "3rd", track: "Mistral optimization track" },
+      ],
+      text: "I led a team of four in White Circle's competition to speed up Halo, its open source library for training AI models. The whole competition had 1,011 teams.",
+      writeups: "Write-ups",
+      code: "Code",
+    },
     problemsTitle: "Problems I solve",
     areas: [
       {

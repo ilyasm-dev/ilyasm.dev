@@ -124,6 +124,18 @@ export const nl: Copy = {
         .
       </>
     ),
+    halo: {
+      title: "Halo-competitie van White Circle",
+      team: "December 2026",
+      places: [
+        { rank: "2e", track: "gpt-oss-optimalisatietrack" },
+        { rank: "2e", track: "Nemotron-optimalisatietrack" },
+        { rank: "3e", track: "Mistral-optimalisatietrack" },
+      ],
+      text: "Ik leidde een team van vier in deze competitie. De opdracht was om Halo sneller te maken, de open-source library van White Circle voor het trainen van AI-modellen. Aan de hele competitie deden 1.011 teams mee.",
+      writeups: "Write-ups (Engels)",
+      code: "Code",
+    },
     problemsTitle: "Problemen die ik oplos",
     areas: [
       {

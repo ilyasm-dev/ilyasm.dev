@@ -73,6 +73,15 @@ export type Copy = {
     creditLuau: string;
     seeThem: string;
     creditWasmtime: ReactNode;
+    // The Halo competition result, the first result in the hero. A place is always shown with its track.
+    halo: {
+      title: string;
+      team: string;
+      places: [Place, Place, Place];
+      text: string;
+      writeups: string;
+      code: string;
+    };
     problemsTitle: string;
     areas: [Area, Area, Area, Area];
     startTitle: string;
@@ -148,5 +157,6 @@ export type Copy = {
 };
 
 type Area = { title: string; line: string; proof: string };
+type Place = { rank: string; track: string };
 type Highlight = { status: string; metric: ReactNode; unit: string; text: string };
 type Building = { tag: string; text: string };

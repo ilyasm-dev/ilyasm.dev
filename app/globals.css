@@ -407,6 +407,48 @@ nav .lang-switch + .theme-toggle {
   box-shadow: 0 6px 18px color-mix(in srgb, var(--accent) 35%, transparent);
 }
 
+/* The Halo result, a card with a stat strip like the work cards, first among the results in the hero. */
+.hero-result {
+  margin-top: 28px;
+}
+
+.hero-result h2 {
+  margin: 0;
+}
+
+.hero-result-team {
+  display: block;
+  color: var(--faint);
+  font-size: 0.85rem;
+}
+
+/* On a phone the three places are rows, the rank beside its track. */
+@media (max-width: 600px) {
+  .hero-result {
+    padding: 16px;
+  }
+  .hero-result .stats {
+    flex-direction: column;
+    padding: 0;
+  }
+  .hero-result .stats div {
+    display: grid;
+    grid-template-columns: 3rem 1fr;
+    align-content: start;
+    padding: 10px 0;
+  }
+  .hero-result .stats div + div {
+    border-left: 0;
+    border-top: 1px solid var(--line);
+  }
+  .hero-result .stats strong {
+    grid-row: span 2;
+  }
+  .hero-result .stats > div > span {
+    margin-top: 0;
+  }
+}
+
 /* Sections */
 .section {
   padding-top: 56px;

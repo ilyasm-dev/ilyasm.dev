@@ -24,6 +24,7 @@ import {
   ShieldCheck,
   Stethoscope,
   Timer,
+  Trophy,
   Users,
   Wrench,
   PackageCheck,
@@ -172,6 +173,34 @@ export default function HomePage({ lang }: { lang: Lang }) {
           </a>
           <span className="cta-note">{c.available}</span>
         </div>
+        <article className="card hero-result" aria-labelledby="halo-title">
+          <div className="card-head">
+            <Mark icon={Trophy} />
+            <div className="card-head-text">
+              <h2 className="card-title" id="halo-title">
+                {c.halo.title}
+              </h2>
+              <span className="hero-result-team">{c.halo.team}</span>
+            </div>
+          </div>
+          <div className="stats">
+            {c.halo.places.map((p) => (
+              <div key={p.track}>
+                <strong>{p.rank}</strong>
+                <span>{p.track}</span>
+              </div>
+            ))}
+          </div>
+          <p className="card-text">{c.halo.text}</p>
+          <p className="card-more">
+            <Ext href="https://optimizing-halo.lovable.app" note={lang}>
+              {c.halo.writeups}
+            </Ext>
+            <Ext href="https://github.com/ilyas-mallah/halo" note={lang}>
+              {c.halo.code}
+            </Ext>
+          </p>
+        </article>
         <Showcase copy={copy.showcase} lang={lang} raceTokens={RACE_TOKENS} />
         <p className="hero-credit">
           <Wrench size={16} strokeWidth={2} aria-hidden="true" />

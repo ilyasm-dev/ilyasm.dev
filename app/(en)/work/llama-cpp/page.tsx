@@ -88,7 +88,8 @@ export default function LlamaCase() {
             unchanged.
           </p>
           <p className="case-proof">
-            The fix is <Ext href="https://github.com/ggml-org/llama.cpp/pull/30077">pull request #30077</Ext>, open and in review.
+            The fix is <Ext href="https://github.com/ggml-org/llama.cpp/pull/30077">pull request #30077</Ext>. The maintainers
+            declined it because the bug is in CUDA and not in llama.cpp, and it was closed without a merge.
           </p>
           <p>
             The full investigation, with the compiler output and the review, is in{" "}

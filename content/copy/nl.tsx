@@ -238,7 +238,7 @@ export const nl: Copy = {
         },
         { value: "Ongeveer 10 regels gewijzigd", sub: "in twee functies" },
       ],
-      pr: "PR #30077 (open)",
+      pr: "PR #30077 (gesloten, niet gemerged)",
     },
     luau: {
       title: "Luau-compiler en -runtime",

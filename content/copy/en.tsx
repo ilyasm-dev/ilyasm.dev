@@ -230,7 +230,7 @@ export const en: Copy = {
         },
         { value: "About 10 lines changed", sub: "in two functions" },
       ],
-      pr: "PR #30077 (open)",
+      pr: "PR #30077 (closed, not merged)",
     },
     luau: {
       title: "Luau compiler and runtime",

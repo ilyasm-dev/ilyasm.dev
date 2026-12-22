@@ -9,7 +9,7 @@ When you run a language model, the KV cache holds the conversation's context so 
 
 On an RTX 5090, with llama.cpp built using CUDA 12.8 (the toolkit its default Docker images use), it wasn't. At 32k tokens of context it generated 65 tokens per second instead of 134.
 
-The cause sat in the compiler. CUDA 12.8 turned a three-line byte read into a slow round trip through memory, and only for Blackwell GPUs. Rewriting those lines doubles generation speed at 32k context. The fix is open as [llama.cpp #30077](https://github.com/ggml-org/llama.cpp/pull/30077). As of 20 October 2026 the maintainers haven't decided between it and a newer CUDA version for the Docker image. Here's how I found it, and what the review changed.
+The cause sat in the compiler. CUDA 12.8 turned a three-line byte read into a slow round trip through memory, and only for Blackwell GPUs. Rewriting those lines doubles generation speed at 32k context. I proposed the fix as [llama.cpp #30077](https://github.com/ggml-org/llama.cpp/pull/30077). The maintainers declined it because the bug is in CUDA and not in llama.cpp, and it was closed without a merge on 21 December 2026. Here's how I found it, and what the review changed.
 
 ![Decode speed against context on an RTX 5090 with CUDA 12.8. The q4_0 cache on master falls from 216 to 65 tokens per second. With the fix it falls from 235 to 134, next to q8_0.](media/blackwell-decode.svg)
 
@@ -147,7 +147,7 @@ Johannes then asked a fair question. Why carry a workaround when the Docker imag
 
 One middle route is to compile with 12.9 and ship on the 12.8.1 runtime image, which driver 570 can start. As is, that fails. The image builds machine code only for sm_86, sm_89 and sm_120a, and every other GPU gets PTX that the driver compiles at load time. A driver older than the toolkit can't compile 12.9's newer PTX (version 8.8 against 8.7). So on a 570 host, A100, H100 and B200 would fail. I checked this by compiling, not on a GPU (`results/docker-split/REPORT.md`).
 
-Both options have a real case. A newer toolkit fixes the bug where it lives, with no special case in the source, but it drops the hosts #21438 was made for. The workaround keeps those hosts running. The cost is an architecture check for one compiler version, which stays until nobody builds with 12.8. As of 20 October 2026 that's undecided.
+Both options have a real case. A newer toolkit fixes the bug where it lives, with no special case in the source, but it drops the hosts #21438 was made for. The workaround keeps those hosts running. The cost is an architecture check for one compiler version, which stays until nobody builds with 12.8. The maintainers chose not to carry it.
 
 ## Who is affected
 

@@ -196,7 +196,7 @@ export default function Cv() {
               <ul>
                 <li>
                   I traced half-speed q4_0 KV cache decode on RTX 50 GPUs to a CUDA 12.8 compiler bug, and my kernel workaround gives
-                  up to 2.1x faster decode at 32k context (<Pr repo="ggml-org/llama.cpp" n={30077} />).{" "}
+                  up to 2.1x faster decode at 32k context (<Pr repo="ggml-org/llama.cpp" n={30077} />, closed without a merge).{" "}
                   <Link href="/work/llama-cpp/">The case study</Link>
                 </li>
               </ul>

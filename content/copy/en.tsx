@@ -43,7 +43,7 @@ export const en: Copy = {
         figureShort: "Up to 52% more",
         topic: "AI serving",
         figure: "Up to 52% more AI tokens per second",
-        meaning: "Two GPUs now serve more than what three GPUs served before my fix.",
+        meaning: "For long prompts with many users at once, when vLLM runs without DeepGEMM, its faster default.",
         measured: "Measured on an H100 GPU (shown {speedup}x faster)",
         source: "vLLM PR #60464",
       },
@@ -102,7 +102,7 @@ export const en: Copy = {
     available: "Open to contract work.",
     creditEngines: (
       <>
-        The llama.cpp and vLLM gains are fixes to the engines themselves, so they speed up everyone who runs them. Your own
+        I find the cause inside the engines themselves, in projects like llama.cpp and vLLM. Your own
         stack has inefficiencies of its own on top of that, and that&apos;s where I start.
       </>
     ),
@@ -284,7 +284,7 @@ export const en: Copy = {
           </>
         ),
         unit: "on the CUTLASS FP8 path, one H100 NVL",
-        text: "Picks the matrix kernel by batch size. 17 to 52% more output tokens per second on one H100 NVL (Qwen3-8B-FP8) when vLLM uses its CUTLASS FP8 path.",
+        text: "Picks the matrix kernel by batch size. 17 to 52% more output tokens per second in the pull request's four tests, on one H100 NVL (Qwen3-8B-FP8) with DeepGEMM off, which isn't the default.",
       },
       {
         status: "published",

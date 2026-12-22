@@ -44,7 +44,7 @@ export const nl: Copy = {
         figureShort: "Tot 52% meer",
         topic: "AI-serving",
         figure: "Tot 52% meer AI-tokens per seconde",
-        meaning: "Twee GPU's leveren nu meer dan drie GPU's vóór mijn fix.",
+        meaning: "Bij lange prompts en veel gebruikers tegelijk, als vLLM zonder DeepGEMM draait, de snellere standaard.",
         measured: "Gemeten op een H100-GPU ({speedup}x versneld afgespeeld)",
         source: "vLLM PR #60464",
       },
@@ -104,7 +104,7 @@ export const nl: Copy = {
     available: "Beschikbaar voor opdrachten.",
     creditEngines: (
       <>
-        De winst in llama.cpp en vLLM komt uit fixes in de engines zelf, dus iedereen die ze gebruikt wordt er sneller van. Jouw
+        Ik vind de oorzaak in de engines zelf, in projecten zoals llama.cpp en vLLM. Jouw
         eigen stack heeft daarbovenop zijn eigen inefficiënties, en daar begin ik.
       </>
     ),
@@ -292,7 +292,7 @@ export const nl: Copy = {
           </>
         ),
         unit: "op het CUTLASS FP8-pad, één H100 NVL",
-        text: "Kiest de matrixkernel op basis van de batchgrootte. 17 tot 52% meer outputtokens per seconde op één H100 NVL (Qwen3-8B-FP8) als vLLM zijn CUTLASS FP8-pad gebruikt.",
+        text: "Kiest de matrixkernel op basis van de batchgrootte. 17 tot 52% meer outputtokens per seconde in de vier tests van de pull request, op één H100 NVL (Qwen3-8B-FP8) met DeepGEMM uit. Standaard staat dat aan.",
       },
       {
         status: "gepubliceerd",

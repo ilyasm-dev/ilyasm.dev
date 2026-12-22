@@ -201,7 +201,8 @@ export default function Cv() {
               </p>
               <ul>
                 <li>
-                  I made Hopper pick the block-FP8 kernel by batch size, which gives 17 to 52% more throughput on an H100 NVL (
+                  I made Hopper pick the block-FP8 kernel by batch size, which gives 17 to 52% more throughput on an H100 NVL with
+                  DeepGEMM off, which isn&apos;t the default (
                   <Pr repo="vllm-project/vllm" n={60464} />).
                 </li>
                 <li>

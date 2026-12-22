@@ -19,8 +19,8 @@ export default function LlamaCase() {
           <span className="tag tag-soft">Case study</span>
           <h1>Up to 2.1x faster decoding at 32k context in llama.cpp on an RTX 5090</h1>
           <p className="case-lede">
-            Long AI conversations ran at about half speed on the newest NVIDIA graphics cards. I found why and fixed it in
-            llama.cpp itself.
+            Long AI conversations ran at about half speed on the newest NVIDIA graphics cards. I found why, and wrote a
+            fix that makes them up to 2.1x faster. The maintainers declined it, because the bug is in CUDA.
           </p>
         </header>
 

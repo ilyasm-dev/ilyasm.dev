@@ -9,9 +9,10 @@ export function prCount(repo: string, state: Pr["state"], except: number[] = [])
   return PRS.filter((p) => p.repo === repo && p.state === state && !except.includes(p.number)).length;
 }
 
-// PRs merged in a month ("2026-10") across several repos.
-export function mergedInMonth(repos: string[], month: string): number {
-  return PRS.filter((p) => repos.includes(p.repo) && p.state === "merged" && (p.mergedAt ?? "").startsWith(month)).length;
+// All merged changes, and the number of projects they are in.
+export function mergedTotals(): { changes: number; projects: number } {
+  const merged = PRS.filter((p) => p.state === "merged");
+  return { changes: merged.length, projects: new Set(merged.map((p) => p.repo)).size };
 }
 
 const WORDS: Record<Lang, string[]> = {

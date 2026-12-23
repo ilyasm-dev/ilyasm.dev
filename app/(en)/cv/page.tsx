@@ -3,35 +3,28 @@ import Link from "next/link";
 import { Download, Mail } from "lucide-react";
 import Ext from "@/components/ExternalLink";
 import { pageMeta } from "@/lib/pageMeta";
-import { countWord, mergedInMonth, prCount } from "@/lib/prCounts";
+import { mergedTotals, prCount } from "@/lib/prCounts";
 
-// The page for hiring readers. It carries the text of the hub's assets/cv.md, the one-page CV, and links the PDF built
-// from it. CV visits stay their own path in Cloudflare Web Analytics, which drops query strings: a click from the PDF
+// The page for hiring readers. It carries the text of the CV PDF, whose source is the hub's assets/cv-2026-12-23/cv.html, and
+// links it. CV visits stay their own path in Cloudflare Web Analytics, which drops query strings: a click from the PDF
 // arrives with no referrer, a click from this site's footer with ilyasm.dev as referrer.
 export const metadata: Metadata = pageMeta(
   "CV",
-  "Ilyas Mallah's CV: open source work in Luau, llama.cpp, vLLM and LLVM, projects, experience and education, with the PDF to download.",
+  "Ilyas Mallah's CV: three podium places in White Circle's Halo competition, open source work in Wasmtime, LLVM, vLLM and Luau, projects and experience, with the PDF to download.",
   "/cv/",
 );
 
-// The counts in the headings come from data/prs.json, which every build rewrites from GitHub, GitLab, Gerrit and Forgejo.
-const prs = (n: number) => `${n} ${n === 1 ? "PR" : "PRs"}`;
+// The counts come from data/prs.json, which every build rewrites from GitHub, GitLab, Gerrit and Forgejo.
+const MERGED = mergedTotals();
+const WASMTIME_MERGED = prCount("bytecodealliance/wasmtime", "merged");
 const LUAU_MERGED = prCount("luau-lang/luau", "merged");
-const LLVM_MERGED = prCount("llvm/llvm-project", "merged");
-const LLVM_OPEN = prCount("llvm/llvm-project", "open");
-const VLLM_OPEN = prCount("vllm-project/vllm", "open");
-const VLLM_MERGED = prCount("vllm-project/vllm", "merged");
-const LLAMA_OPEN = prCount("ggml-org/llama.cpp", "open");
-const OCTOBER_MERGED = mergedInMonth(
-  ["bytecodealliance/wasmtime", "WebAssembly/wabt", "mruby/mruby", "gfx-rs/wgpu"],
-  "2026-10",
-);
+// 9022770 only adds his name to AUTHORS.
+const CHROMIUM_MERGED = prCount("chromium/src", "merged", [9022770]);
 const PDF = "/Ilyas-Mallah-CV.pdf";
 const EMAIL = "hello@ilyasm.dev";
-const gh = (repo: string, n: number, kind: "pull" | "issues" = "pull") => `https://github.com/${repo}/${kind}/${n}`;
 
-function Pr({ repo, n, kind }: { repo: string; n: number; kind?: "pull" | "issues" }) {
-  return <Ext href={gh(repo, n, kind)}>#{n}</Ext>;
+function Pr({ repo, n }: { repo: string; n: number }) {
+  return <Ext href={`https://github.com/${repo}/pull/${n}`}>#{n}</Ext>;
 }
 
 export default function Cv() {
@@ -41,10 +34,10 @@ export default function Cv() {
         <header>
           <span className="tag tag-soft">CV</span>
           <h1>Ilyas Mallah</h1>
-          <p className="cv-role">Software engineer · Veenendaal, Netherlands</p>
+          <p className="cv-role">Software engineer · The Netherlands · Open to remote work</p>
           <p className="case-lede">
-            I am a third-year Computer Science student working on performance and security in compilers, runtimes and AI inference
-            engines. I am open to internships and contract work, part-time during the year or full-time in the summer.
+            I co-founded and sold a Roblox game that now has 73 million visits. These days I work on AI training, compilers and
+            security.
           </p>
           <div className="cta-row cv-actions">
             <a className="button" href={PDF} download>
@@ -62,26 +55,36 @@ export default function Cv() {
           </p>
         </header>
 
-        <section className="cv-part" aria-labelledby="cv-competition">
-          <h2 className="cv-h" id="cv-competition">
-            Competition
+        <section className="cv-part" aria-labelledby="cv-halo">
+          <h2 className="cv-h" id="cv-halo">
+            Halo, December 2026
           </h2>
           <ul className="cv-list">
             <li>
               <p className="cv-entry">
                 <span>
-                  <strong>Halo</strong>, White Circle&apos;s model training competition
+                  <strong>2nd, 2nd and 3rd place</strong> in White Circle&apos;s AI training competition
                 </span>
-                <span className="cv-when">Team lead of four, December 2026</span>
+                <span className="cv-when">Team lead of four</span>
               </p>
               <ul>
                 <li>
-                  I led a team of four to 2nd in the gpt-oss optimization track, 2nd in the Nemotron optimization track and 3rd in the Mistral
-                  optimization track. The whole competition had 1,011 teams.
+                  gpt-oss, 2nd place: one training step went from 0.476 to 0.242 seconds, 1.98x faster.
                 </li>
                 <li>
-                  <Ext href="https://optimizing-halo.lovable.app">The write-ups</Ext> and{" "}
-                  <Ext href="https://github.com/ilyas-mallah/halo">the code</Ext> are public.
+                  Nemotron, 2nd place: from 2.38 to 0.34 seconds, 7.04x faster.
+                </li>
+                <li>
+                  Mistral, 3rd place: from 4.35 to 0.55 seconds, 7.96x faster.
+                </li>
+                <li>
+                  1,011 teams took part. We entered all seven models and made every one at least 1.98x faster, measured with the organizers&apos; benchmark kit.
+                </li>
+                <li>
+                  Took out the padding, which was 56% of what the GPUs processed on gpt-oss, and wrote the GPU kernels that Halo didn&apos;t have for Nemotron&apos;s Mamba layers.
+                </li>
+                <li>
+                  <Ext href="https://optimizing-halo.lovable.app">Write-ups</Ext> and <Ext href="https://github.com/ilyas-mallah/halo">code</Ext>
                 </li>
               </ul>
             </li>
@@ -96,30 +99,37 @@ export default function Cv() {
             <li>
               <p className="cv-entry">
                 <span>
-                  <strong>Rolantir</strong>, analytics platform for the Roblox games market
+                  <strong>Rolantir</strong>, analytics for the Roblox games market
                 </span>
-                <span className="cv-when">Co-founder, June 2026 to present</span>
+                <span className="cv-when">Co-founder, June 2026 to now</span>
               </p>
               <ul>
                 <li>
-                  I built almost all of the backend (TypeScript, PostgreSQL, TimescaleDB) for a catalog of over 1 million games.
+                  Built almost all of the backend, which tracks over 1.3 million games.
                 </li>
                 <li>
-                  I moved the live 13.9 GB SQLite database to TimescaleDB with the full history, which cut hourly chart queries from
-                  400 to 900 ms to 3 to 8 ms. <Link href="/work/rolantir/">The case study</Link>
+                  Moved the live 13.9 GB database to TimescaleDB with its full history.
+                </li>
+                <li>
+                  Later rewrote how hourly charts of things like growth are calculated, from 400 to 900 ms down to 3 to 8 ms.{" "}
+                  <Link href="/work/rolantir/">The case study</Link>
                 </li>
               </ul>
             </li>
             <li>
               <p className="cv-entry">
                 <span>
-                  <strong>Dig It</strong>, Roblox game
+                  <strong>Dig It</strong>, a Roblox game
                 </span>
                 <span className="cv-when">Co-founder, October 2024 to March 2025</span>
               </p>
               <ul>
-                <li>I did the programming, design and live operations for a game with 73 million visits and 27,400 players online at its peak.</li>
-                <li>I led the negotiation when the game was sold.</li>
+                <li>
+                  Design, backend programming and running it live, with over 27,000 people playing at once at its peak.
+                </li>
+                <li>
+                  Led the negotiation when we sold it.
+                </li>
               </ul>
             </li>
           </ul>
@@ -131,62 +141,39 @@ export default function Cv() {
           </h2>
           <ul className="cv-list">
             <li>
+              <p>
+                {MERGED.changes} changes merged in {MERGED.projects} projects.
+              </p>
+            </li>
+            <li>
               <p className="cv-entry">
                 <span>
-                  <strong>Luau</strong>, Roblox&apos;s scripting language
+                  <strong>Wasmtime</strong>
                 </span>
-                <span className="cv-when">{prs(LUAU_MERGED)} merged in 2026</span>
+                <span className="cv-when">{WASMTIME_MERGED} merged</span>
               </p>
               <ul>
                 <li>
-                  I gave integer <code>==</code> in branches its own IR command in the native code generator (<Pr repo="luau-lang/luau" n={2571} />,
-                  merged in August 2026). It measured 3.18 ns to 0.63 ns per comparison. Luau has since removed its integer type.
+                  Credited reporter of a critical vulnerability, rated 9.9 out of 10. On ARM, a WebAssembly program could break out of its
+                  sandbox (
+                  <Ext href="https://github.com/bytecodealliance/wasmtime/security/advisories/GHSA-mghf-wjfp-p5xm">CVE-2026-115893</Ext>).
                 </li>
                 <li>
-                  I fixed an x64 register allocator miscompile when restoring a spilled value (<Pr repo="luau-lang/luau" n={2987} />).
+                  The biggest change keeps constants out of executable memory (<Pr repo="bytecodealliance/wasmtime" n={15344} />).
                 </li>
               </ul>
             </li>
             <li>
               <p className="cv-entry">
                 <span>
-                  <strong>Wasmtime, wabt, mruby, wgpu</strong>
+                  <strong>LLVM</strong>
                 </span>
-                <span className="cv-when">{prs(OCTOBER_MERGED)} merged in October 2026</span>
+                <span className="cv-when">{prCount("llvm/llvm-project", "merged")} merged</span>
               </p>
               <ul>
                 <li>
-                  I fixed Wasmtime&apos;s panic on float to 8- and 16-bit integer conversions on x64, an issue open since 2022 (
-                  <Pr repo="bytecodealliance/wasmtime" n={14778} />
-                  ), and I am the credited reporter of{" "}
-                  <Ext href="https://github.com/bytecodealliance/wasmtime/security/advisories/GHSA-mghf-wjfp-p5xm">CVE-2026-115893</Ext>.
-                </li>
-                <li>
-                  I fixed wabt&apos;s <code>wasm2c</code> on 32-bit hosts (<Pr repo="WebAssembly/wabt" n={2874} />
-                  ), mruby&apos;s <code>pack</code> and <code>unpack</code> for strings over 2 GiB (
-                  <Pr repo="mruby/mruby" n={7692} />) and naga&apos;s fuzz build (<Pr repo="gfx-rs/wgpu" n={10637} />).
-                </li>
-              </ul>
-            </li>
-            <li>
-              <p className="cv-entry">
-                <span>
-                  <strong>LLVM</strong>, libc++ and Clang
-                </span>
-                <span className="cv-when">
-                  {LLVM_MERGED} merged, {countWord(LLVM_OPEN, "en")} {LLVM_OPEN === 1 ? "PR" : "PRs"} in review
-                </span>
-              </p>
-              <ul>
-                <li>
-                  My merged PRs fix the callee pop size of x86 tail calls with aligned stack arguments (
-                  <Pr repo="llvm/llvm-project" n={235417} />). They also make Clang&apos;s format attribute warning work without its
-                  libc call warning (<Pr repo="llvm/llvm-project" n={232898} />).
-                </li>
-                <li>
-                  My PRs in review add hardening assertions to <code>insert</code>, <code>emplace</code>, <code>string</code> and{" "}
-                  <code>valarray</code> (<Pr repo="llvm/llvm-project" n={230490} />, <Pr repo="llvm/llvm-project" n={234566} />,{" "}
-                  <Pr repo="llvm/llvm-project" n={236120} />).
+                  Fixed wrong machine code from Clang. With stack clash protection on, some functions read garbage instead of the numbers they
+                  were given (<Pr repo="llvm/llvm-project" n={234871} />).
                 </li>
               </ul>
             </li>
@@ -195,80 +182,94 @@ export default function Cv() {
                 <span>
                   <strong>vLLM</strong>
                 </span>
-                <span className="cv-when">
-                  {VLLM_MERGED} merged, {countWord(VLLM_OPEN, "en")} {VLLM_OPEN === 1 ? "PR" : "PRs"} in review
-                </span>
+                <span className="cv-when">{prCount("vllm-project/vllm", "merged")} merged</span>
               </p>
               <ul>
                 <li>
-                  I made Hopper pick the block-FP8 kernel by batch size, which gives 17 to 52% more throughput on an H100 NVL with
-                  DeepGEMM off, which isn&apos;t the default (
-                  <Pr repo="vllm-project/vllm" n={60464} />).
-                </li>
-                <li>
-                  I added a context window for EAGLE-3 drafters, which raises decode at 32k from 16 to 34 tok/s on an A40 (
-                  <Pr repo="vllm-project/vllm" n={63245} />).
+                  Fixed how it picks a GPU kernel for FP8 models. That gives 17 to 52% more tokens per second on an H100 with DeepGEMM off,
+                  which isn&apos;t the default (<Pr repo="vllm-project/vllm" n={60464} />).
                 </li>
               </ul>
             </li>
             <li>
               <p className="cv-entry">
                 <span>
-                  <strong>llama.cpp</strong>
+                  <strong>Luau</strong>, the language Roblox games are written in
                 </span>
-                <span className="cv-when">
-                  {LLAMA_OPEN} {LLAMA_OPEN === 1 ? "PR" : "PRs"} open
-                </span>
+                <span className="cv-when">{LUAU_MERGED} merged</span>
               </p>
               <ul>
                 <li>
-                  I traced half-speed q4_0 KV cache decode on RTX 50 GPUs to a CUDA 12.8 compiler bug, and my kernel workaround gives
-                  up to 2.1x faster decode at 32k context (<Pr repo="ggml-org/llama.cpp" n={30077} />, closed without a merge).{" "}
-                  <Link href="/work/llama-cpp/">The case study</Link>
+                  Changes in its native code generator and type checker, such as a register allocator bug that gave wrong values.
                 </li>
               </ul>
             </li>
             <li>
               <p className="cv-entry">
                 <span>
-                  <strong>tt-metal</strong>
+                  <strong>Chromium and libwebp</strong>
                 </span>
-                <span className="cv-when">1 issue with fix</span>
+                <span className="cv-when">{CHROMIUM_MERGED} and {prCount("webm/libwebp", "merged")} merged</span>
               </p>
               <ul>
                 <li>
-                  I found <code>ttnn.logit</code> up to 8,767 ULP off near 0.5 with a 54 op simulator sweep, and my fix brings it to 3
-                  ULP (<Pr repo="tenstorrent/tt-metal" n={59930} kind="issues" />).
+                  Memory safety. The Chromium changes mostly replace unchecked pointer code, and libwebp&apos;s mux library got bounds checks (
+                  <Ext href="https://chromium-review.googlesource.com/c/webm/libwebp/+/8645511">8645511</Ext>).
                 </li>
               </ul>
+            </li>
+            <li>
+              <p>Also in Envoy, FFmpeg, protobuf, zstd, ONNX, SGLang, libarchive, liburing, mruby and wabt.</p>
             </li>
           </ul>
         </section>
 
         <section className="cv-part" aria-labelledby="cv-projects">
           <h2 className="cv-h" id="cv-projects">
-            Projects
+            Own projects
           </h2>
           <ul className="cv-list">
             <li>
               <p>
-                <strong>Ulana</strong> is an optimizing WebAssembly to Luau compiler of about 47,000 lines of Luau. SQLite, QuickJS, jq
-                and zstd run as generated Luau and match wasmtime.
+                <strong>Ulana</strong> (private for now): compiler from WebAssembly to Luau, Roblox&apos;s language. SQLite, QuickJS, jq and zstd run in it with the same output as in Wasmtime.
               </p>
             </li>
             <li>
               <p>
-                <strong>Ganglion</strong> is a Rust and CUDA connectome simulator. It runs a fruit fly nervous system (165,122
-                neurons) at 0.37 s per simulated second on one RTX 3070 Ti, with the same output as its Python reference.
+                <strong>Ganglion</strong> (private for now): simulates all 165,122 neurons of a fruit fly on one RTX 3070 Ti. One second of fly takes 0.37 seconds. Rust and CUDA.
               </p>
             </li>
             <li>
               <p>
-                <strong>Lute FFI</strong> is a specification and six-milestone implementation of a C foreign function interface for
-                Lute, with full Luau types. The implementation is not yet public.
+                <strong>Olelo</strong> (<Ext href="https://github.com/ilyas-mallah/olelo-luau">Luau version</Ext>): language model engine in C++ and CUDA. Same top token as llama.cpp at 2,563 of 2,569 positions, on models up to 70B.
+              </p>
+            </li>
+            <li>
+              <p>
+                <strong>Wombat</strong> (<Ext href="https://github.com/ilyas-mallah/wombat">code</Ext>): chess engine without search. With 8 thinking steps it beat its own 1 step version in 281 of 300 games.
               </p>
             </li>
           </ul>
+        </section>
+
+        <section className="cv-part" aria-labelledby="cv-skills">
+          <h2 className="cv-h" id="cv-skills">
+            Skills
+          </h2>
+          <dl className="cv-skills">
+            <div>
+              <dt>Programming</dt>
+              <dd>C++, C, Rust, CUDA, Python, TypeScript, Luau, C#</dd>
+            </div>
+            <div>
+              <dt>Tools</dt>
+              <dd>PyTorch, Triton, Nsight Compute, perf, PostgreSQL, Docker</dd>
+            </div>
+            <div>
+              <dt>Spoken</dt>
+              <dd>Dutch and English</dd>
+            </div>
+          </dl>
         </section>
 
         <section className="cv-part" aria-labelledby="cv-education">
@@ -281,37 +282,15 @@ export default function Cv() {
                 <span>
                   <strong>Utrecht University</strong>, BSc Computer Science
                 </span>
-                <span className="cv-when">September 2024 to early 2028 (expected)</span>
+                <span className="cv-when">2024 to early 2028</span>
               </p>
               <ul>
-                <li>My average grade is 8 out of 10, and my minor is Entrepreneurship.</li>
+                <li>
+                  Average grade 8 out of 10, minor in Entrepreneurship.
+                </li>
               </ul>
             </li>
           </ul>
-        </section>
-
-        <section className="cv-part" aria-labelledby="cv-skills">
-          <h2 className="cv-h" id="cv-skills">
-            Skills
-          </h2>
-          <dl className="cv-skills">
-            <div>
-              <dt>Programming</dt>
-              <dd>Luau, C++, Rust, CUDA, Python, TypeScript, C#, .NET</dd>
-            </div>
-            <div>
-              <dt>Areas</dt>
-              <dd>compilers and JITs, WebAssembly, GPU performance, PostgreSQL and TimescaleDB</dd>
-            </div>
-            <div>
-              <dt>Tools</dt>
-              <dd>Nsight Compute, perf, Git, CMake, Docker</dd>
-            </div>
-            <div>
-              <dt>Spoken languages</dt>
-              <dd>Dutch, English</dd>
-            </div>
-          </dl>
         </section>
 
         <p className="report-cta">

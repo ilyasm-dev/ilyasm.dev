@@ -19,6 +19,18 @@
      "msgid": "20261220104115.7415-1-github@ilyasm.dev",
      "state": "merged",
      "mergedAt": "2026-12-20"
+    },
+    {
+     "repo": "torvalds/linux",
+     "list": "r",
+     "msgid": "20261223120820.41792-1-github@ilyasm.dev",
+     "state": "open"
+    },
+    {
+     "repo": "torvalds/linux",
+     "list": "r",
+     "msgid": "20261223120800.41716-1-github@ilyasm.dev",
+     "state": "open"
     }
    ]
   },

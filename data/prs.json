@@ -1,6 +1,26 @@
 [
   {
     "repo": "boringssl",
+    "number": 108673,
+    "title": "Add a missing NPN callback check",
+    "url": "https://boringssl-review.googlesource.com/c/boringssl/+/108673",
+    "state": "open",
+    "createdAt": "2026-12-23",
+    "mergedAt": null,
+    "author": "5436937"
+  },
+  {
+    "repo": "boringssl",
+    "number": 108633,
+    "title": "rust: bssl-tls: Discard empty datagrams",
+    "url": "https://boringssl-review.googlesource.com/c/boringssl/+/108633",
+    "state": "open",
+    "createdAt": "2026-12-23",
+    "mergedAt": null,
+    "author": "5436937"
+  },
+  {
+    "repo": "boringssl",
     "number": 108613,
     "title": "Pass spans to TLS record sealing",
     "url": "https://boringssl-review.googlesource.com/c/boringssl/+/108613",
@@ -8,6 +28,26 @@
     "createdAt": "2026-12-23",
     "mergedAt": null,
     "author": "5436937"
+  },
+  {
+    "repo": "torvalds/linux",
+    "number": 0,
+    "title": "nfc: check received lengths before reading packets",
+    "url": "https://lore.kernel.org/r/20261223120820.41792-1-github@ilyasm.dev/",
+    "state": "open",
+    "createdAt": "2026-12-23",
+    "mergedAt": null,
+    "author": "ilyas-mallah"
+  },
+  {
+    "repo": "torvalds/linux",
+    "number": 0,
+    "title": "nios2: uaccess: zero the destination when get_user() fails",
+    "url": "https://lore.kernel.org/r/20261223120800.41716-1-github@ilyasm.dev/",
+    "state": "open",
+    "createdAt": "2026-12-23",
+    "mergedAt": null,
+    "author": "ilyas-mallah"
   },
   {
     "repo": "chromium/src",

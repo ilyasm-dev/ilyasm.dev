@@ -9,8 +9,11 @@ import { fileURLToPath } from "node:url";
 
 const GITHUB_LOGINS = ["ilyas-mallah", "green-real"];
 const GITLAB_LOGINS = ["ilyas-mallah"];
-const GERRIT_HOST = "chromium-review.googlesource.com";
-const GERRIT_ACCOUNTS = [5270509]; // account numbers on that host
+// The account numbers on each Gerrit host.
+const GERRIT = {
+  "chromium-review.googlesource.com": [5270509],
+  "boringssl-review.googlesource.com": [5436937],
+};
 const EXCLUDED_OWNERS = new Set(["ilyas-mallah", "ilyasm-dev", "green-real"]);
 const HERE = dirname(fileURLToPath(import.meta.url));
 const OUT = resolve(HERE, "..", "data", "prs.json");
@@ -66,7 +69,7 @@ async function gl(path) {
   if (!res.ok) throw new HttpError(url, res.status);
   return res.json();
 }
-const gerrit = (path) => publicJson(`https://${GERRIT_HOST}/${path}`);
+const gerrit = (host, path) => publicJson(`https://${host}/${path}`);
 
 async function fetchLogin(login) {
   const items = [];
@@ -248,10 +251,10 @@ async function gitlabPrs(snapshot) {
 }
 
 // A page that has a next one marks its last change with _more_changes.
-async function fetchChanges(account) {
+async function fetchChanges(host, account) {
   const items = [];
   for (let page = 1; page <= 10; page++) {
-    const body = await gerrit(`changes/?q=owner:${account}&n=100&S=${items.length}`);
+    const body = await gerrit(host, `changes/?q=owner:${account}&n=100&S=${items.length}`);
     items.push(...body);
     if (!body.at(-1)?._more_changes) break;
   }
@@ -259,8 +262,8 @@ async function fetchChanges(account) {
 }
 
 // The same rules again, with abandoned as closed and the project's HEAD as its default branch. No project here is personal.
-async function gerritChanges() {
-  const all = (await Promise.all(GERRIT_ACCOUNTS.map(fetchChanges))).flat();
+async function gerritChanges(host) {
+  const all = (await Promise.all(GERRIT[host].map((account) => fetchChanges(host, account)))).flat();
   if (all.length === 0) throw new Error("no changes returned");
   const heads = new Map();
   const prs = [];
@@ -269,14 +272,14 @@ async function gerritChanges() {
     const merged = status === "MERGED";
     if (!merged && status !== "NEW") continue;
     if (merged) {
-      if (!heads.has(project)) heads.set(project, await gerrit(`projects/${encodeURIComponent(project)}/HEAD`));
+      if (!heads.has(project)) heads.set(project, await gerrit(host, `projects/${encodeURIComponent(project)}/HEAD`));
       if (`refs/heads/${change.branch}` !== heads.get(project)) continue;
     }
     prs.push({
       repo: project,
       number: change._number,
       title: change.subject,
-      url: `https://${GERRIT_HOST}/c/${project}/+/${change._number}`,
+      url: `https://${host}/c/${project}/+/${change._number}`,
       state: merged ? "merged" : "open",
       createdAt: change.created.slice(0, 10),
       mergedAt: merged ? change.submitted.slice(0, 10) : null,
@@ -367,7 +370,7 @@ async function inboxPrs(host, snapshot) {
 const SOURCES = {
   "github.com": githubPrs,
   "gitlab.com": gitlabPrs,
-  [GERRIT_HOST]: gerritChanges,
+  ...Object.fromEntries(Object.keys(GERRIT).map((host) => [host, () => gerritChanges(host)])),
   ...Object.fromEntries(Object.keys(FORGEJO).map((host) => [host, () => forgejoPrs(host)])),
   ...Object.fromEntries(Object.keys(PUBLIC_INBOX).map((host) => [host, (snapshot) => inboxPrs(host, snapshot)])),
 };

@@ -1,9 +1,149 @@
 [
   {
+    "repo": "boringssl",
+    "number": 108613,
+    "title": "Pass spans to TLS record sealing",
+    "url": "https://boringssl-review.googlesource.com/c/boringssl/+/108613",
+    "state": "open",
+    "createdAt": "2026-12-23",
+    "mergedAt": null,
+    "author": "5436937"
+  },
+  {
     "repo": "chromium/src",
     "number": 9022211,
-    "title": "[ozone/wayland] Store viewport destinations in a fixed-size array",
+    "title": "[ozone/wayland] Store viewport source and destination in fixed-size arrays",
     "url": "https://chromium-review.googlesource.com/c/chromium/src/+/9022211",
+    "state": "merged",
+    "createdAt": "2026-12-20",
+    "mergedAt": "2026-12-22",
+    "author": "5270509"
+  },
+  {
+    "repo": "chromium/src",
+    "number": 9021203,
+    "title": "[gpu] Pass a shared-memory span to the raster transfer cache",
+    "url": "https://chromium-review.googlesource.com/c/chromium/src/+/9021203",
+    "state": "merged",
+    "createdAt": "2026-12-20",
+    "mergedAt": "2026-12-22",
+    "author": "5270509"
+  },
+  {
+    "repo": "chromium/src",
+    "number": 9016246,
+    "title": "[gpu] Scan GLES2 extension names using string views",
+    "url": "https://chromium-review.googlesource.com/c/chromium/src/+/9016246",
+    "state": "merged",
+    "createdAt": "2026-12-20",
+    "mergedAt": "2026-12-22",
+    "author": "5270509"
+  },
+  {
+    "repo": "chromium/src",
+    "number": 9014873,
+    "title": "[gpu] Remove UNSAFE_TODO from uniform-block name writes",
+    "url": "https://chromium-review.googlesource.com/c/chromium/src/+/9014873",
+    "state": "merged",
+    "createdAt": "2026-12-20",
+    "mergedAt": "2026-12-22",
+    "author": "5270509"
+  },
+  {
+    "repo": "chromium/src",
+    "number": 9014616,
+    "title": "[base] Value-initialize file enumeration metadata",
+    "url": "https://chromium-review.googlesource.com/c/chromium/src/+/9014616",
+    "state": "merged",
+    "createdAt": "2026-12-20",
+    "mergedAt": "2026-12-22",
+    "author": "5270509"
+  },
+  {
+    "repo": "chromium/src",
+    "number": 9014033,
+    "title": "[ozone] Remove UNSAFE_TODO from XKB printable key subtables",
+    "url": "https://chromium-review.googlesource.com/c/chromium/src/+/9014033",
+    "state": "merged",
+    "createdAt": "2026-12-20",
+    "mergedAt": "2026-12-22",
+    "author": "5270509"
+  },
+  {
+    "repo": "chromium/src",
+    "number": 9022770,
+    "title": "Add Ilyas Mallah to AUTHORS",
+    "url": "https://chromium-review.googlesource.com/c/chromium/src/+/9022770",
+    "state": "merged",
+    "createdAt": "2026-12-20",
+    "mergedAt": "2026-12-21",
+    "author": "5270509"
+  },
+  {
+    "repo": "chromium/src",
+    "number": 9014012,
+    "title": "[base] Look up portable wide printf specifiers in a view",
+    "url": "https://chromium-review.googlesource.com/c/chromium/src/+/9014012",
+    "state": "merged",
+    "createdAt": "2026-12-20",
+    "mergedAt": "2026-12-21",
+    "author": "5270509"
+  },
+  {
+    "repo": "chromium/src",
+    "number": 9013677,
+    "title": "[base] Remove UNSAFE_TODO pointer arithmetic from TrimStringT",
+    "url": "https://chromium-review.googlesource.com/c/chromium/src/+/9013677",
+    "state": "merged",
+    "createdAt": "2026-12-20",
+    "mergedAt": "2026-12-21",
+    "author": "5270509"
+  },
+  {
+    "repo": "chromium/src",
+    "number": 9013087,
+    "title": "[blink] Remove UNSAFE_TODO from Vector reverse search",
+    "url": "https://chromium-review.googlesource.com/c/chromium/src/+/9013087",
+    "state": "merged",
+    "createdAt": "2026-12-21",
+    "mergedAt": "2026-12-21",
+    "author": "5270509"
+  },
+  {
+    "repo": "chromium/src",
+    "number": 9012892,
+    "title": "[blink] Remove UNSAFE_TODO from Vector equality comparison",
+    "url": "https://chromium-review.googlesource.com/c/chromium/src/+/9012892",
+    "state": "open",
+    "createdAt": "2026-12-21",
+    "mergedAt": null,
+    "author": "5270509"
+  },
+  {
+    "repo": "chromium/src",
+    "number": 9022790,
+    "title": "hid: Compare Linux HID ancestry names as string views",
+    "url": "https://chromium-review.googlesource.com/c/chromium/src/+/9022790",
+    "state": "open",
+    "createdAt": "2026-12-20",
+    "mergedAt": null,
+    "author": "5270509"
+  },
+  {
+    "repo": "chromium/src",
+    "number": 9022769,
+    "title": "[Blink WebGPU] Use sized storage for render pipeline descriptors",
+    "url": "https://chromium-review.googlesource.com/c/chromium/src/+/9022769",
+    "state": "open",
+    "createdAt": "2026-12-20",
+    "mergedAt": null,
+    "author": "5270509"
+  },
+  {
+    "repo": "chromium/src",
+    "number": 9022631,
+    "title": "[blink] Remove UNSAFE_TODO from StrCat UTF-16 code unit reads",
+    "url": "https://chromium-review.googlesource.com/c/chromium/src/+/9022631",
     "state": "open",
     "createdAt": "2026-12-20",
     "mergedAt": null,
@@ -21,8 +161,18 @@
   },
   {
     "repo": "chromium/src",
+    "number": 9022190,
+    "title": "[Blink WebGPU] Use sized storage for pipeline constants",
+    "url": "https://chromium-review.googlesource.com/c/chromium/src/+/9022190",
+    "state": "open",
+    "createdAt": "2026-12-20",
+    "mergedAt": null,
+    "author": "5270509"
+  },
+  {
+    "repo": "chromium/src",
     "number": 9022189,
-    "title": "[segmentation] Bound discrete mapping entries at the call site",
+    "title": "[segmentation] Remove UNSAFE_TODO from discrete mapping entries",
     "url": "https://chromium-review.googlesource.com/c/chromium/src/+/9022189",
     "state": "open",
     "createdAt": "2026-12-20",
@@ -42,7 +192,7 @@
   {
     "repo": "chromium/src",
     "number": 9021929,
-    "title": "[base] Keep string view bounds in UTF-16 character iteration",
+    "title": "[base] Remove UNSAFE_TODO from UTF-16 character iteration",
     "url": "https://chromium-review.googlesource.com/c/chromium/src/+/9021929",
     "state": "open",
     "createdAt": "2026-12-20",
@@ -51,8 +201,18 @@
   },
   {
     "repo": "chromium/src",
+    "number": 9021873,
+    "title": "[ozone] Use byte spans for evdev mouse button properties",
+    "url": "https://chromium-review.googlesource.com/c/chromium/src/+/9021873",
+    "state": "open",
+    "createdAt": "2026-12-20",
+    "mergedAt": null,
+    "author": "5270509"
+  },
+  {
+    "repo": "chromium/src",
     "number": 9021829,
-    "title": "[base] Pass bounded input to native multibyte conversion",
+    "title": "[base] Remove UNSAFE_TODO pointer arithmetic from multibyte conversion",
     "url": "https://chromium-review.googlesource.com/c/chromium/src/+/9021829",
     "state": "open",
     "createdAt": "2026-12-20",
@@ -62,7 +222,7 @@
   {
     "repo": "chromium/src",
     "number": 9021710,
-    "title": "[base] Bound in-place string replacement copies",
+    "title": "[base] Remove UNSAFE_TODO from in-place string replacement",
     "url": "https://chromium-review.googlesource.com/c/chromium/src/+/9021710",
     "state": "open",
     "createdAt": "2026-12-20",
@@ -82,7 +242,7 @@
   {
     "repo": "chromium/src",
     "number": 9021629,
-    "title": "[gpu] Read vertex indices from bounded shadow buffer ranges",
+    "title": "[gpu] Remove UNSAFE_TODO from vertex index reads",
     "url": "https://chromium-review.googlesource.com/c/chromium/src/+/9021629",
     "state": "open",
     "createdAt": "2026-12-20",
@@ -92,7 +252,7 @@
   {
     "repo": "chromium/src",
     "number": 9021542,
-    "title": "[gpu] Write GLES2 program metadata through bounded spans",
+    "title": "[gpu] Remove UNSAFE_TODO from GLES2 program metadata writes",
     "url": "https://chromium-review.googlesource.com/c/chromium/src/+/9021542",
     "state": "open",
     "createdAt": "2026-12-20",
@@ -102,7 +262,7 @@
   {
     "repo": "chromium/src",
     "number": 9021225,
-    "title": "[gpu] Bound async pixel readback copies",
+    "title": "[gpu] Remove UNSAFE_TODO from async pixel readback copies",
     "url": "https://chromium-review.googlesource.com/c/chromium/src/+/9021225",
     "state": "open",
     "createdAt": "2026-12-20",
@@ -111,18 +271,8 @@
   },
   {
     "repo": "chromium/src",
-    "number": 9021203,
-    "title": "[gpu] Pass a shared-memory span to the raster transfer cache",
-    "url": "https://chromium-review.googlesource.com/c/chromium/src/+/9021203",
-    "state": "open",
-    "createdAt": "2026-12-20",
-    "mergedAt": null,
-    "author": "5270509"
-  },
-  {
-    "repo": "chromium/src",
     "number": 9017784,
-    "title": "[base] Bound sequence manager crash-key formatting",
+    "title": "[base] Remove UNSAFE_TODO from crash-key formatting",
     "url": "https://chromium-review.googlesource.com/c/chromium/src/+/9017784",
     "state": "open",
     "createdAt": "2026-12-20",
@@ -142,7 +292,7 @@
   {
     "repo": "chromium/src",
     "number": 9017167,
-    "title": "[gpu] Keep pixel transfer buffer bounds through client uploads",
+    "title": "[gpu] Remove UNSAFE_TODO from pixel transfer buffer uploads",
     "url": "https://chromium-review.googlesource.com/c/chromium/src/+/9017167",
     "state": "open",
     "createdAt": "2026-12-20",
@@ -152,7 +302,7 @@
   {
     "repo": "chromium/src",
     "number": 9016967,
-    "title": "[gpu] Serialize async GLES2 program replies into bounded spans",
+    "title": "[gpu] Remove UNSAFE_TODO from async GLES2 program replies",
     "url": "https://chromium-review.googlesource.com/c/chromium/src/+/9016967",
     "state": "open",
     "createdAt": "2026-12-20",
@@ -171,16 +321,6 @@
   },
   {
     "repo": "chromium/src",
-    "number": 9016246,
-    "title": "[gpu] Scan GLES2 extension names using string views",
-    "url": "https://chromium-review.googlesource.com/c/chromium/src/+/9016246",
-    "state": "open",
-    "createdAt": "2026-12-20",
-    "mergedAt": null,
-    "author": "5270509"
-  },
-  {
-    "repo": "chromium/src",
     "number": 9015974,
     "title": "[wtf] Make Vector::EraseAt length check overflow-proof",
     "url": "https://chromium-review.googlesource.com/c/chromium/src/+/9015974",
@@ -191,8 +331,18 @@
   },
   {
     "repo": "chromium/src",
+    "number": 9015888,
+    "title": "[ozone] Zero the evdev rumble effect through a byte span",
+    "url": "https://chromium-review.googlesource.com/c/chromium/src/+/9015888",
+    "state": "open",
+    "createdAt": "2026-12-20",
+    "mergedAt": null,
+    "author": "5270509"
+  },
+  {
+    "repo": "chromium/src",
     "number": 9015265,
-    "title": "[base] Keep LowerBound within the UTF-16 view",
+    "title": "[base] Remove UNSAFE_TODO from the char iterators",
     "url": "https://chromium-review.googlesource.com/c/chromium/src/+/9015265",
     "state": "open",
     "createdAt": "2026-12-20",
@@ -211,28 +361,8 @@
   },
   {
     "repo": "chromium/src",
-    "number": 9014873,
-    "title": "[gpu] Bound uniform-block name writes with a span",
-    "url": "https://chromium-review.googlesource.com/c/chromium/src/+/9014873",
-    "state": "open",
-    "createdAt": "2026-12-20",
-    "mergedAt": null,
-    "author": "5270509"
-  },
-  {
-    "repo": "chromium/src",
-    "number": 9014616,
-    "title": "[base] Value-initialize file enumeration metadata",
-    "url": "https://chromium-review.googlesource.com/c/chromium/src/+/9014616",
-    "state": "open",
-    "createdAt": "2026-12-20",
-    "mergedAt": null,
-    "author": "5270509"
-  },
-  {
-    "repo": "chromium/src",
     "number": 9014615,
-    "title": "[base] Bound appended Unicode code units by their output strings",
+    "title": "[base] Remove UNSAFE_TODO from appended Unicode code units",
     "url": "https://chromium-review.googlesource.com/c/chromium/src/+/9014615",
     "state": "open",
     "createdAt": "2026-12-20",
@@ -261,16 +391,6 @@
   },
   {
     "repo": "chromium/src",
-    "number": 9014012,
-    "title": "[base] Parse wide printf formats through a string view",
-    "url": "https://chromium-review.googlesource.com/c/chromium/src/+/9014012",
-    "state": "open",
-    "createdAt": "2026-12-20",
-    "mergedAt": null,
-    "author": "5270509"
-  },
-  {
-    "repo": "chromium/src",
     "number": 9013939,
     "title": "[base] Compare proc fd directory entries as string views",
     "url": "https://chromium-review.googlesource.com/c/chromium/src/+/9013939",
@@ -292,7 +412,7 @@
   {
     "repo": "chromium/src",
     "number": 9013679,
-    "title": "[segmentation] Bound UMA feature defaults and enum IDs",
+    "title": "[segmentation] Remove UNSAFE_TODO from UMA defaults and enum IDs",
     "url": "https://chromium-review.googlesource.com/c/chromium/src/+/9013679",
     "state": "open",
     "createdAt": "2026-12-20",
@@ -302,18 +422,8 @@
   {
     "repo": "chromium/src",
     "number": 9013678,
-    "title": "[segmentation] Bound SQL event and metric filters",
+    "title": "[segmentation] Remove UNSAFE_TODO from SQL feature event filters",
     "url": "https://chromium-review.googlesource.com/c/chromium/src/+/9013678",
-    "state": "open",
-    "createdAt": "2026-12-20",
-    "mergedAt": null,
-    "author": "5270509"
-  },
-  {
-    "repo": "chromium/src",
-    "number": 9013677,
-    "title": "[base] Copy trimmed strings from a bounded view",
-    "url": "https://chromium-review.googlesource.com/c/chromium/src/+/9013677",
     "state": "open",
     "createdAt": "2026-12-20",
     "mergedAt": null,
@@ -331,8 +441,18 @@
   },
   {
     "repo": "chromium/src",
+    "number": 9013086,
+    "title": "hid: Compare Linux input subsystem names as string views",
+    "url": "https://chromium-review.googlesource.com/c/chromium/src/+/9013086",
+    "state": "open",
+    "createdAt": "2026-12-20",
+    "mergedAt": null,
+    "author": "5270509"
+  },
+  {
+    "repo": "chromium/src",
     "number": 9012332,
-    "title": "[gfx] Bound Fontconfig fallback pattern iteration",
+    "title": "[gfx] Remove UNSAFE_TODO from Fontconfig fallback iteration",
     "url": "https://chromium-review.googlesource.com/c/chromium/src/+/9012332",
     "state": "open",
     "createdAt": "2026-12-20",
@@ -342,7 +462,7 @@
   {
     "repo": "chromium/src",
     "number": 9012331,
-    "title": "[base] Keep file path separator bounds in a span",
+    "title": "[base] Remove UNSAFE_TODO from FilePath separator handling",
     "url": "https://chromium-review.googlesource.com/c/chromium/src/+/9012331",
     "state": "open",
     "createdAt": "2026-12-20",

@@ -81,7 +81,7 @@ export default function Cv() {
                   1,011 teams took part. We entered all seven models and made every one at least 1.98x faster, measured with the organizers&apos; benchmark kit.
                 </li>
                 <li>
-                  Took out the padding, which was 56% of what the GPUs processed on gpt-oss, and wrote the GPU kernels that Halo didn&apos;t have for Nemotron&apos;s Mamba layers.
+                  We took out the padding, which was 56% of what the GPUs processed on gpt-oss, and wrote the GPU kernels that Halo didn&apos;t have for Nemotron&apos;s Mamba layers.
                 </li>
                 <li>
                   <Ext href="https://optimizing-halo.lovable.app">Write-ups</Ext> and <Ext href="https://github.com/ilyas-mallah/halo">code</Ext>

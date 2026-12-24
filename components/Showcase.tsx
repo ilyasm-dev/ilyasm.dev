@@ -10,8 +10,8 @@ import { fill, type Lang } from "@/lib/i18n";
 
 // The text of each tab is in the copy, in the same order.
 const TABS: { id: "llama" | "vllm" | "rolantir"; href: string; external: boolean }[] = [
-  { id: "llama", href: "https://github.com/ggml-org/llama.cpp/pull/30077", external: true },
   { id: "vllm", href: "https://github.com/vllm-project/vllm/pull/60464", external: true },
+  { id: "llama", href: "https://github.com/ggml-org/llama.cpp/pull/30077", external: true },
   { id: "rolantir", href: "/work/rolantir/", external: false },
 ];
 
@@ -26,7 +26,8 @@ export default function Showcase({ copy, lang, raceTokens }: { copy: ShowcaseCop
   const [reduced, setReduced] = useState(false);
   const [elapsed, setElapsed] = useState<number | null>(null);
 
-  const total = active === 0 ? chatRaceMs(raceTokens) : active === 1 ? SERVING_MS : chartRunMs(slow);
+  const tab = TABS[active];
+  const total = tab.id === "llama" ? chatRaceMs(raceTokens) : tab.id === "vllm" ? SERVING_MS : chartRunMs(slow);
 
   const start = useCallback(() => {
     cancelAnimationFrame(frame.current);
@@ -88,9 +89,8 @@ export default function Showcase({ copy, lang, raceTokens }: { copy: ShowcaseCop
     tabRefs.current[next]?.focus();
   };
 
-  const tab = TABS[active];
   const text = copy.tabs[active];
-  const label = active === 0 ? chatRaceLabel(copy, raceTokens, lang) : active === 1 ? servingLabel(copy, lang) : chartLabel(copy);
+  const label = tab.id === "llama" ? chatRaceLabel(copy, raceTokens, lang) : tab.id === "vllm" ? servingLabel(copy, lang) : chartLabel(copy);
 
   return (
     <section className="showcase" ref={root} aria-label={copy.aria}>
@@ -135,10 +135,11 @@ export default function Showcase({ copy, lang, raceTokens }: { copy: ShowcaseCop
                   {text.source}
                 </a>
               )}
+              {text.sourceNote ? ` ${text.sourceNote}` : null}
             </p>
             {reduced ? null : (
               <span className="show-controls">
-                {active === 2 ? (
+                {tab.id === "rolantir" ? (
                   <button type="button" role="switch" aria-checked={slow} className="show-switch" onClick={() => setSlow((s) => !s)}>
                     <span className="show-switch-track" aria-hidden="true" />
                     {copy.slowMotion}
@@ -154,9 +155,9 @@ export default function Showcase({ copy, lang, raceTokens }: { copy: ShowcaseCop
             )}
           </div>
           <div role="img" aria-label={label}>
-            {active === 0 ? <ChatRace copy={copy} lang={lang} count={raceTokens} elapsed={elapsed} reduced={reduced} /> : null}
-            {active === 1 ? <ServingGrid copy={copy} lang={lang} elapsed={elapsed} reduced={reduced} /> : null}
-            {active === 2 ? <ChartLoad copy={copy} elapsed={elapsed} slow={slow} reduced={reduced} /> : null}
+            {tab.id === "llama" ? <ChatRace copy={copy} lang={lang} count={raceTokens} elapsed={elapsed} reduced={reduced} /> : null}
+            {tab.id === "vllm" ? <ServingGrid copy={copy} lang={lang} elapsed={elapsed} reduced={reduced} /> : null}
+            {tab.id === "rolantir" ? <ChartLoad copy={copy} elapsed={elapsed} slow={slow} reduced={reduced} /> : null}
           </div>
           <div className="show-card">
             <strong className="show-figure">{text.figure}</strong>

@@ -69,7 +69,7 @@ export default function Cv() {
               </p>
               <ul>
                 <li>
-                  gpt-oss, 2nd place: one training step went from 0.476 to 0.242 seconds, 1.98x faster.
+                  gpt-oss, 2nd place: one training step went from 0.473 to 0.239 seconds, 1.98x faster.
                 </li>
                 <li>
                   Nemotron, 2nd place: from 2.38 to 0.34 seconds, 7.04x faster.

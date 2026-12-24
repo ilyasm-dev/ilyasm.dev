@@ -32,20 +32,21 @@ export const en: Copy = {
     tabsAria: "Results",
     tabs: [
       {
-        figureShort: "Up to 2.1x faster",
-        topic: "AI replies",
-        figure: "Up to 2.1x faster AI replies",
-        meaning: "Long chats answer about twice as fast without new hardware.",
-        measured: "Measured on an RTX 5090 GPU",
-        source: "llama.cpp PR #30077",
-      },
-      {
         figureShort: "Up to 52% more",
         topic: "AI serving",
         figure: "Up to 52% more AI tokens per second",
         meaning: "For long prompts with many users at once, when vLLM runs without DeepGEMM, its faster default.",
         measured: "Measured on an H100 GPU (shown {speedup}x faster)",
         source: "vLLM PR #60464",
+      },
+      {
+        figureShort: "Up to 2.1x faster",
+        topic: "AI replies",
+        figure: "Up to 2.1x faster AI replies",
+        meaning: "Long chats answer about twice as fast without new hardware.",
+        measured: "Measured on an RTX 5090 GPU",
+        source: "llama.cpp PR #30077",
+        sourceNote: "(closed, not merged)",
       },
       {
         figureShort: "50x faster",
@@ -94,7 +95,7 @@ export const en: Copy = {
     decodeLabel: "Decode speed at 32k tokens of context, {m} tokens per second before the fix and {f} after",
   },
   home: {
-    eyebrow: "Performance engineer for AI and backend systems",
+    eyebrow: "Software engineer for AI training, compilers and security",
     title: ["I find out why software is slow,", "and make it fast."],
     lede: "Faster responses, fewer GPUs, lower cloud bills. I find what's slow, prove it, and fix it.",
     contact: "Contact",
@@ -109,11 +110,12 @@ export const en: Copy = {
     creditLuau:
       "I work inside compilers and language runtimes too. Roblox's Luau team has merged {n} of my fixes to its native code generator, register allocator and type checker.",
     seeThem: "See the Luau fixes",
-    creditWasmtime: (
+    creditWasmtime: (n) => (
       <>
-        Wasmtime&apos;s maintainers merged <Ext href="https://github.com/bytecodealliance/wasmtime/pull/14778">another</Ext>, to its
-        x64 code generator, and credited me as the reporter of a{" "}
-        <Ext href="https://github.com/bytecodealliance/wasmtime/security/advisories/GHSA-mghf-wjfp-p5xm">security advisory</Ext>.
+        Wasmtime&apos;s maintainers merged{" "}
+        <Ext href="https://github.com/bytecodealliance/wasmtime/pulls?q=is%3Apr+author%3Ailyas-mallah+is%3Amerged">{n} of my changes</Ext>,
+        most of them in its code generator. They also credited me as the reporter of a critical vulnerability, rated 9.9 out of 10
+        (<Ext href="https://github.com/bytecodealliance/wasmtime/security/advisories/GHSA-mghf-wjfp-p5xm">CVE-2026-115893</Ext>).
       </>
     ),
     halo: {
@@ -208,7 +210,7 @@ export const en: Copy = {
     readCase: "Read the case",
     rolantir: {
       status: "co-founded",
-      text: "Analytics for the Roblox platform. It tracks 1M+ games in a 24.5 GB live database. I started it from the backend, crawler and game tracker, and moved it live from SQLite to PostgreSQL with TimescaleDB without losing history.",
+      text: "Analytics for the Roblox platform. It tracks 1.4 million games. The live database was 24.5 GB in October 2026. I started Rolantir from the backend, crawler and game tracker, and moved it live from SQLite to PostgreSQL with TimescaleDB without losing history.",
       stats: [
         {
           value: (
@@ -274,7 +276,7 @@ export const en: Copy = {
     writingMeta: "{n} min read",
     writingAll: "All writing",
     ossTitle: "Recent open source work",
-    contributedTo: "Contributed to",
+    contributedTo: "Merged in",
     highlights: [
       {
         status: "merged",
@@ -308,7 +310,7 @@ export const en: Copy = {
     morePrsOne: "One more PR open.",
     morePrsMany: "{n} more PRs open.",
     hardening:
-      "I also harden code that handles untrusted input, with bounds checks in LLVM's C++ library, a fix for a hang in zstd on a crafted file, and a merged mruby fix for string lengths that wrapped at 2 GiB.",
+      "I also harden code that handles untrusted input. My fixes for a hang in zstd on a crafted file and for string lengths that wrapped at 2 GiB in mruby are merged. Bounds checks for LLVM's C++ library are in review.",
     allPrs: "Pull requests to other projects ({count})",
     prMix: "{merged} merged, {open} open, {projects} projects",
     groupMerged: "{n} merged",
@@ -381,7 +383,7 @@ export const en: Copy = {
       {
         title: "Email I send first",
         paragraphs: [
-          "Sometimes I write to a person at a company about performance work. I use your name, work email and role from the company's own website. I also note what caught my attention, such as a blog post, a job ad or an open source project. I do not buy lists or guess addresses.",
+          "Sometimes I write to a person at a company about performance or security work on their software. I use your name, work email and role from the company's own website. I also note what caught my attention, such as a blog post, a job ad or an open source project. I do not buy lists or guess addresses.",
           "My legal basis is legitimate interest (GDPR Art. 6(1)(f)). I weighed it this way. I contact you about your own work, I send one personal message, and you can stop it at once. If I hear nothing, I delete your details after 12 months.",
           <>
             To opt out, reply &ldquo;no&rdquo; or email me. I keep only your address on a suppression list so I never contact you again. I do

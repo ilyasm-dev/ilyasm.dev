@@ -28,8 +28,8 @@ export default function RolantirCase() {
 
         <dl className="case-stats">
           <div>
-            <dt>1M+ games tracked</dt>
-            <dd>in a 24.5 GB live database</dd>
+            <dt>1.4 million games tracked</dt>
+            <dd>live database was 24.5 GB in October 2026</dd>
           </div>
           <div>
             <dt>300M rows of history</dt>
@@ -52,8 +52,8 @@ export default function RolantirCase() {
         <section className="case-part">
           <h2 className="case-h case-h-bad">The problem</h2>
           <p>
-            Rolantir now tracks over a million games in a 24.5 GB database. I started the backend on SQLite to get it running
-            quickly, and moved it to PostgreSQL with TimescaleDB once the data grew.
+            Rolantir now tracks 1.4 million games. The database was 24.5 GB in October 2026. I started the backend on SQLite to
+            get it running quickly, and moved it to PostgreSQL with TimescaleDB once the data grew.
           </p>
           <p>
             Two things forced the move. The SQLite driver makes the whole server wait while a query runs. In production a 2 s count and
@@ -72,7 +72,7 @@ export default function RolantirCase() {
               </strong>
               I started Rolantir by building the backend, the crawler and the game tracker, and wrote almost all of the backend.
               I planned and ran the move of the live database to PostgreSQL with TimescaleDB. The website
-              came later, and I built about half of it.
+              came later. My co-founder built most of it, and I built about a third.
             </li>
             <li>
               <strong>

@@ -9,9 +9,9 @@ FP8 weights are supposed to make inference faster. They halve the bytes the GPU 
 is limited by exactly that. So when I served Qwen3-8B on an H100 NVL with vLLM, I expected the FP8 checkpoint to win.
 
 Under load it lost. With 64 concurrent long-prompt requests, BF16 produced 831 tokens per second and FP8 produced
-606. The cause turned out to be one line of kernel selection in vLLM. I wrote a fix and opened a pull request. It made
-FP8 serving 16 to 59% faster in my first test, and 17 to 52% faster in a second test a day later. This is how I found
-it.
+606. The cause turned out to be one line of kernel selection in vLLM. I wrote a fix, and vLLM merged it on 14 December
+2026. It made FP8 serving 16 to 59% faster in my first test, and 17 to 52% faster in a second test a day later. This is
+how I found it.
 
 ## Who this affects
 
@@ -166,8 +166,9 @@ kernel tests. A [second patch](https://github.com/vllm-project/vllm/pull/60438) 
 version and fall back with a warning instead of crashing. The two belong together: the second sends more people down
 this path, and the first makes that path fast.
 
-Both pull requests are open, with no review from a person, as of 20 October 2026. The line is still on vLLM main and
-in the v0.32.0 release code. I read the dispatch file on both and did not run v0.32.0.
+Both pull requests are merged now. The compiler check went in on 6 November 2026 and ships in v0.34.0. The kernel patch
+went in on 14 December 2026 and is in the v0.36.0 release candidates. As of 24 December 2026, the latest release is v0.35.0,
+which still has the old line. I read the code of these versions and didn't run them.
 
 The patch is not perfect. The 24,576-wide gate and up layer is faster on the default kernel at 49 to 64 rows. It takes
 48.5 µs there against 53.2 µs for the swapped one at 64 rows, and the patch swaps anyway. I estimate that costs about 2% at batch 64. I have

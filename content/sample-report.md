@@ -2,6 +2,8 @@
 
 Sample report in the format a client receives. It is not a client engagement and uses no client data. The deployment is my own test setup on a rented GPU, measured from 2026-10-03 to 2026-10-05. Upstream status was checked on 2026-10-11.
 
+Update of 24 December 2026: vLLM has merged two of the three upstream fixes in this report, #60438 and #60464. The third, #60481, is still open.
+
 ## Summary
 
 **Bottom line.** Document-question traffic can run on 3 GPUs instead of 5, which is 40% less hardware. The cost per answer falls 46%. It takes one setting change, and answer quality did not change in my test. Chat traffic needed no change.

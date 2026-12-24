@@ -65,17 +65,18 @@ const EMAIL = "hello@ilyasm.dev";
 
 const SAFEGUARD_ICONS: LucideIcon[] = [FileSignature, Eye, Lock, GitPullRequest, PackageCheck];
 
+// Only projects with a merged change of his.
 const CONTRIBUTED: { name: string; by?: string }[] = [
+  { name: "Chromium" },
+  { name: "Wasmtime", by: "Bytecode Alliance" },
   { name: "LLVM" },
   { name: "vLLM" },
-  { name: "llama.cpp" },
+  { name: "SGLang" },
   { name: "Luau", by: "Roblox" },
-  { name: "Wasmtime", by: "Bytecode Alliance" },
-  { name: "wabt", by: "WebAssembly" },
+  { name: "Envoy" },
+  { name: "FFmpeg" },
   { name: "zstd", by: "Meta" },
-  { name: "mruby" },
-  { name: "wgpu" },
-  { name: "tt-metal", by: "Tenstorrent" },
+  { name: "protobuf" },
 ];
 
 const AREA_ART = [GaugeHalf, DatabaseMove, BillClimb, ShieldInput];
@@ -95,6 +96,7 @@ const PRS = prsData as Pr[];
 const VLLM_FEATURED = 60464;
 const VLLM_MORE = prCount("vllm-project/vllm", "open", [VLLM_FEATURED]);
 const LUAU_COUNT = prCount("luau-lang/luau", "merged");
+const WASMTIME_COUNT = prCount("bytecodealliance/wasmtime", "merged");
 const MERGED = PRS.filter((p) => p.state === "merged").length;
 const dateOf = (p: Pr) => p.mergedAt ?? p.createdAt;
 
@@ -209,7 +211,7 @@ export default function HomePage({ lang }: { lang: Lang }) {
         <p className="hero-credit">
           <GitMerge size={16} strokeWidth={2} aria-hidden="true" />
           <span>
-            {fill(c.creditLuau, { n: LUAU_COUNT })} {c.creditWasmtime}{" "}
+            {fill(c.creditLuau, { n: LUAU_COUNT })} {c.creditWasmtime(WASMTIME_COUNT)}{" "}
             <Ext href={LUAU_MERGED} note={lang}>
               {c.seeThem}
             </Ext>

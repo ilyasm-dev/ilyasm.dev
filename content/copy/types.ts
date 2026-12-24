@@ -30,7 +30,7 @@ export type ShowcaseCopy = {
   chartExample: string;
 };
 
-export type ShowcaseTab = { figureShort: string; topic: string; figure: string; meaning: string; measured: string; source: string };
+export type ShowcaseTab = { figureShort: string; topic: string; figure: string; meaning: string; measured: string; source: string; sourceNote?: string };
 
 export type ReplyCopy = {
   text: string;
@@ -72,7 +72,8 @@ export type Copy = {
     creditEngines: ReactNode;
     creditLuau: string;
     seeThem: string;
-    creditWasmtime: ReactNode;
+    // Gets the number of merged pull requests, counted from data/prs.json.
+    creditWasmtime: (n: number) => ReactNode;
     // The Halo competition result, the first result in the hero. A place is always shown with its track.
     halo: {
       title: string;

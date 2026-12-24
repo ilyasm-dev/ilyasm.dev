@@ -33,20 +33,21 @@ export const nl: Copy = {
     tabsAria: "Resultaten",
     tabs: [
       {
-        figureShort: "Tot 2,1x sneller",
-        topic: "AI-antwoorden",
-        figure: "Tot 2,1x snellere AI-antwoorden",
-        meaning: "Lange chats antwoorden ongeveer twee keer zo snel, zonder nieuwe hardware.",
-        measured: "Gemeten op een RTX 5090-GPU",
-        source: "llama.cpp PR #30077",
-      },
-      {
         figureShort: "Tot 52% meer",
         topic: "AI-serving",
         figure: "Tot 52% meer AI-tokens per seconde",
         meaning: "Bij lange prompts en veel gebruikers tegelijk, als vLLM zonder DeepGEMM draait, de snellere standaard.",
         measured: "Gemeten op een H100-GPU ({speedup}x versneld afgespeeld)",
         source: "vLLM PR #60464",
+      },
+      {
+        figureShort: "Tot 2,1x sneller",
+        topic: "AI-antwoorden",
+        figure: "Tot 2,1x snellere AI-antwoorden",
+        meaning: "Lange chats antwoorden ongeveer twee keer zo snel, zonder nieuwe hardware.",
+        measured: "Gemeten op een RTX 5090-GPU",
+        source: "llama.cpp PR #30077",
+        sourceNote: "(gesloten, niet gemerged)",
       },
       {
         figureShort: "50x sneller",
@@ -96,7 +97,7 @@ export const nl: Copy = {
     decodeLabel: "Decodeersnelheid bij 32k tokens context, {m} tokens per seconde vóór de fix en {f} erna",
   },
   home: {
-    eyebrow: "Performance engineer voor AI- en backendsystemen",
+    eyebrow: "Software engineer voor AI-training, compilers en security",
     title: ["Ik zoek uit waarom software traag is,", "en maak het snel."],
     lede: "Snellere responstijden, minder GPU's, een lagere cloudrekening. Ik vind wat traag is, bewijs het en los het op.",
     contact: "Contact",
@@ -111,17 +112,18 @@ export const nl: Copy = {
     creditLuau:
       "Ik werk ook in compilers en runtimes van programmeertalen. Het Luau-team van Roblox heeft {n} fixes van mij overgenomen, in de native codegenerator, de registerallocator en de typechecker.",
     seeThem: "Bekijk de Luau-fixes",
-    creditWasmtime: (
+    creditWasmtime: (n) => (
       <>
-        De maintainers van Wasmtime namen er{" "}
-        <Ext href="https://github.com/bytecodealliance/wasmtime/pull/14778" note="nl">
-          nog een
+        De maintainers van Wasmtime namen{" "}
+        <Ext href="https://github.com/bytecodealliance/wasmtime/pulls?q=is%3Apr+author%3Ailyas-mallah+is%3Amerged" note="nl">
+          {n} wijzigingen van mij
         </Ext>{" "}
-        over, in hun x64-codegenerator, en vermeldden mij als melder van een{" "}
+        over, de meeste in de codegenerator. Ze vermeldden mij ook als melder van een kritieke kwetsbaarheid, met een score van
+        9,9 op een schaal van 10 (
         <Ext href="https://github.com/bytecodealliance/wasmtime/security/advisories/GHSA-mghf-wjfp-p5xm" note="nl">
-          security advisory
+          CVE-2026-115893
         </Ext>
-        .
+        ).
       </>
     ),
     halo: {
@@ -216,7 +218,7 @@ export const nl: Copy = {
     readCase: "Lees de case (Engels)",
     rolantir: {
       status: "medeoprichter",
-      text: "Analytics voor het Roblox-platform. Het volgt meer dan 1 miljoen games in een live database van 24,5 GB. Ik begon het met de backend, de crawler en de gametracker, en verhuisde het live van SQLite naar PostgreSQL met TimescaleDB zonder historie te verliezen.",
+      text: "Analytics voor het Roblox-platform. Het volgt 1,4 miljoen games. De live database was 24,5 GB groot in oktober 2026. Ik begon Rolantir met de backend, de crawler en de gametracker, en verhuisde het live van SQLite naar PostgreSQL met TimescaleDB zonder historie te verliezen.",
       stats: [
         {
           value: (
@@ -282,7 +284,7 @@ export const nl: Copy = {
     writingMeta: "{n} min lezen",
     writingAll: "Alle artikelen (Engels)",
     ossTitle: "Recente bijdragen aan open source",
-    contributedTo: "Bijgedragen aan",
+    contributedTo: "Code opgenomen in",
     highlights: [
       {
         status: "gemerged",
@@ -316,7 +318,7 @@ export const nl: Copy = {
     morePrsOne: "Nog één PR open.",
     morePrsMany: "Nog {n} PR's open.",
     hardening:
-      "Ik maak ook code robuuster die onbetrouwbare invoer verwerkt. Voorbeelden zijn bounds checks in de C++-bibliotheek van LLVM, een fix voor een vastloper in zstd bij een gemanipuleerd bestand, en een gemergede fix in mruby voor stringlengtes die bij 2 GiB overliepen.",
+      "Ik maak ook code robuuster die onbetrouwbare invoer verwerkt. Mijn fixes voor een vastloper in zstd bij een gemanipuleerd bestand en voor stringlengtes die in mruby bij 2 GiB overliepen, zijn gemerged. Bounds checks voor de C++-bibliotheek van LLVM zijn nog in review.",
     allPrs: "Pull requests aan andere projecten ({count})",
     prMix: "{merged} gemerged, {open} open, {projects} projecten",
     groupMerged: "{n} gemerged",
@@ -387,7 +389,7 @@ export const nl: Copy = {
       {
         title: "E-mail die ik als eerste stuur",
         paragraphs: [
-          "Soms mail ik iemand bij een bedrijf over performancewerk. Ik gebruik dan je naam, zakelijke e-mailadres en functie van de website van het bedrijf zelf. Ik noteer ook wat mijn aandacht trok, zoals een blogpost, een vacature of een opensourceproject. Ik koop geen lijsten en ik gok geen adressen.",
+          "Soms mail ik iemand bij een bedrijf over de performance of beveiliging van hun software. Ik gebruik dan je naam, zakelijke e-mailadres en functie van de website van het bedrijf zelf. Ik noteer ook wat mijn aandacht trok, zoals een blogpost, een vacature of een opensourceproject. Ik koop geen lijsten en ik gok geen adressen.",
           "Mijn grondslag is gerechtvaardigd belang (AVG art. 6 lid 1 onder f). Die afweging maakte ik zo. Ik benader je over je eigen werk, ik stuur één persoonlijk bericht, en je kunt het meteen stoppen. Hoor ik niets, dan verwijder ik je gegevens na 12 maanden.",
           <>
             Wil je geen berichten meer, antwoord dan &ldquo;nee&rdquo; of mail me. Ik bewaar alleen je adres op een uitsluitingslijst, zodat ik je

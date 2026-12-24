@@ -225,7 +225,8 @@ async function resolveTracked(entry, earliest) {
   }
   const trailer = `merge request ${repo}!${entry.number}`;
   const hit = (await mergeCommitsOf(repo, earliest.get(repo))).find((c) => c.message.includes(trailer) && c.parent_ids.length > 1);
-  if (hit) return { ...entry, state: "merged", mergedAt: hit.committed_date.slice(0, 10) };
+  // A stranger gets a 404 on the merge request, so the entry links the merged commit.
+  if (hit) return { ...entry, url: `https://gitlab.com/${repo}/-/commit/${hit.parent_ids[1]}`, state: "merged", mergedAt: hit.committed_date.slice(0, 10) };
   if (entry.state === "merged") return entry;
   console.warn(`::warning::fetch-prs: ${repo}!${entry.number} can't be read (merge requests are members only) and has no merge commit, so it stays ${entry.state} from the snapshot. A closed MR would show here until the snapshot is edited.`);
   return entry;
@@ -236,8 +237,9 @@ async function resolveTracked(entry, earliest) {
 async function gitlabPrs(snapshot) {
   const listed = (await Promise.all(GITLAB_LOGINS.map(async (login) => (await fetchMrs(login)).map((mr) => ({ login, mr }))))).flat();
   const prs = (await Promise.all(listed.map(({ login, mr }) => mrToPr(mr, login)))).filter(Boolean);
-  const seen = new Set(prs.map((pr) => pr.url));
-  const tracked = (snapshot ?? []).filter((pr) => new URL(pr.url).host === "gitlab.com" && !seen.has(pr.url));
+  const key = (pr) => `${pr.repo}!${pr.number}`;
+  const seen = new Set(prs.map(key));
+  const tracked = (snapshot ?? []).filter((pr) => new URL(pr.url).host === "gitlab.com" && !seen.has(key(pr)));
   if (listed.length === 0 && tracked.length === 0) throw new Error("no merge requests returned and none tracked");
   const earliest = new Map();
   for (const pr of tracked) {
